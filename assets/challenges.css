@@ -294,3 +294,28 @@ body.challenges-index .card .challenge-winner {
     scroll-behavior: auto;
   }
 }
+
+.competition-report .article-body {
+  overflow-wrap: anywhere;
+}
+
+.competition-report .article-body img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.competition-report .competition-resources {
+  margin-top: 1.7rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.competition-report .competition-labels table {
+  min-width: 0;
+}
+
+.competition-report .competition-labels code {
+  display: inline-block;
+  margin: 2px 0;
+}

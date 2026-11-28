@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Name That LLM — Aridio Silva</title>
+  <meta name="description" content="Aridio Silva’s Name That LLM Kaggle challenge. Identify 18 language models from short text and see the public leaderboard result and V1 notebook architecture.">
+  <meta name="author" content="Aridio Silva">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://aridiosilva.com/challenges/challenge003/">
+  <link rel="alternate" hreflang="en" href="https://aridiosilva.com/challenges/challenge003/">
+  <link rel="alternate" hreflang="pt-BR" href="https://aridiosilva.com/challenges/challenge003/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://aridiosilva.com/challenges/challenge003/">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="describedby" href="/llms.txt" type="text/markdown">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://www.googletagmanager.com; style-src &#x27;self&#x27; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src &#x27;self&#x27; data: https://*.google-analytics.com; connect-src https://*.google-analytics.com https://www.googletagmanager.com; media-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Name That LLM — Aridio Silva">
+  <meta property="og:description" content="Aridio Silva’s Name That LLM Kaggle challenge. Identify 18 language models from short text and see the public leaderboard result and V1 notebook architecture.">
+  <meta property="og:url" content="https://aridiosilva.com/challenges/challenge003/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://aridiosilva.com/challenges/challenge003/assets/name-that-llm-competition.png">
+  <meta property="og:image:alt" content="Official Name That LLM competition artwork">
+  <meta property="og:image:width" content="560">
+  <meta property="og:image:height" content="280">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;6..60,700&amp;display=swap">
+<link rel="stylesheet" href="/assets/publications.css?v=20261012-14">
+<link rel="stylesheet" href="/assets/article-accessibility.css">
+<link rel="stylesheet" href="/assets/fixed-site-header.css?v=20261029-2">
+<link rel="stylesheet" href="/assets/editorial-hero.css?v=20261017-1">
+<link rel="stylesheet" href="/assets/homepage-footer-preview.css?v=20261017-5">
+<link rel="stylesheet" href="/assets/challenges.css?v=20261128-1">
+  <script defer src="/assets/article20-accessibility.js?v=20261014"></script>
+  <script defer src="/assets/fixed-site-header.js?v=20261016-1"></script>
+  <!-- GA4 G-MXMJ7Z3LS7: automatic cookieless audience measurement; analytics and advertising storage remain disabled. -->
+  <script defer src="/assets/analytics-consent.js?v=20261011"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Name That LLM","alternativeHeadline":"Identify which model wrote each passage","description":"Aridio Silva’s Name That LLM Kaggle challenge. Identify 18 language models from short text and see the public leaderboard result and V1 notebook architecture.","author":{"@type":"Person","name":"Aridio Silva","identifier":"https://orcid.org/0009-0008-2411-6995"},"datePublished":"2026-11-28","dateModified":"2026-11-28","inLanguage":"en","url":"https://aridiosilva.com/challenges/challenge003/","mainEntityOfPage":"https://aridiosilva.com/challenges/challenge003/","about":{"@type":"Event","name":"Name That LLM","url":"https://www.kaggle.com/competitions/name-that-llm","startDate":"2026-10-14","endDate":"2027-01-13T23:59:00Z","organizer":{"@type":"Organization","name":"Kaggle"}},"image":["https://aridiosilva.com/challenges/challenge003/assets/name-that-llm-competition.png","https://aridiosilva.com/challenges/challenge003/assets/leaderboard-distribution-en.png","https://aridiosilva.com/challenges/challenge003/assets/sequence-v1.png"],"isPartOf":{"@type":"CollectionPage","name":"Challenges","url":"https://aridiosilva.com/challenges/"},"citation":"https://www.kaggle.com/competitions/name-that-llm/overview/description"}</script>
+</head>
+<body class="article-page challenge-page competition-report">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="identity" href="/#top" aria-label="Aridio Silva home"><strong>Aridio Silva</strong><span>Independent Researcher · AI Systems Architecture</span></a>
+    <nav aria-label="Primary navigation"><a href="/">Home</a><a href="/sgaeia.html">SGAEIA</a><a href="/publications.html">Publications</a><a href="/infographics/">Infographics</a><a href="/challenges/" aria-current="page">Challenges</a></nav>
+    <div class="reading-tools" role="group" aria-label="Reading controls"><button type="button" id="articleFontDecrease" aria-label="Decrease text size">A−</button><button type="button" id="articleFontIncrease" aria-label="Increase text size">A+</button><button type="button" id="articleEasyRead" aria-pressed="false">Easy read</button><button type="button" id="articleListen" aria-pressed="false">Listen</button></div>
+  </div></header>
+
+  <main id="main">
+    <section class="hero"><div class="shell article">
+      <p class="eyebrow">Challenge 003 · Kaggle · Featured code competition</p>
+      <h1>Name That LLM</h1>
+      <p class="subtitle">Identify which model wrote each passage</p>
+      <p class="meta">Aridio Silva · November 2026 · Competition participation</p>
+      <nav class="language-nav" aria-label="Page languages"><a href="/challenges/challenge003/" lang="en" aria-current="page">English</a><span aria-hidden="true">·</span><a href="/challenges/challenge003/pt/" lang="pt-BR">Português</a></nav>
+    </div></section>
+    <section class="content"><article class="shell article article-body">
+      <figure class="challenge-cover">
+        <a href="https://www.kaggle.com/competitions/name-that-llm" target="_blank" rel="noopener noreferrer"><img src="/challenges/challenge003/assets/name-that-llm-competition.png" alt="Official Name That LLM competition artwork" width="560" height="280" loading="eager" decoding="async" fetchpriority="high"></a>
+        <figcaption>Official competition artwork by Kaggle</figcaption>
+      </figure>
+      <nav class="challenge-distribution-links competition-resources" aria-label="Competition resources">
+        <a class="button" href="https://www.kaggle.com/competitions/name-that-llm" target="_blank" rel="noopener noreferrer">Competition</a>
+        <a class="button" href="https://www.kaggle.com/competitions/name-that-llm/overview/description" target="_blank" rel="noopener noreferrer">Overview on Kaggle</a>
+        <a class="button" href="https://www.kaggle.com/competitions/name-that-llm/data" target="_blank" rel="noopener noreferrer">Data</a>
+        <a class="button" href="https://www.kaggle.com/competitions/name-that-llm/code" target="_blank" rel="noopener noreferrer">Code</a>
+        <a class="button" href="https://www.kaggle.com/competitions/name-that-llm/models" target="_blank" rel="noopener noreferrer">Models</a>
+        <a class="button" href="https://www.kaggle.com/competitions/name-that-llm/discussion" target="_blank" rel="noopener noreferrer">Discussion</a>
+        <a class="button" href="https://www.kaggle.com/competitions/name-that-llm/leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a>
+        <a class="button" href="https://www.kaggle.com/competitions/name-that-llm/rules" target="_blank" rel="noopener noreferrer">Rules</a>
+      </nav>
+      <section aria-labelledby="overview">
+        <h2 id="overview">Competition overview</h2>
+        <p>Kaggle asks entrants to identify which of 18 language models generated each of roughly 4,000 unlabeled passages. The candidates come from OpenAI, Google, Anthropic, Qwen, ZAI, and Moonshot AI.</p>
+        <p>Each passage is a self-contained response of 40 to 250 words. Prompts span philosophy, physics, mathematics, biology, computer science, and creative writing. Test prompts were held out from training, and passage length varies independently of the source model. Participants can look for signals in vocabulary, phrasing, punctuation, and sentence structure. The task supports research on AI provenance, synthetic data audits, and benchmark contamination.</p>
+        <p>The public training set contains 2,699 labeled passages for 150 prompts. Kaggle lists the dataset under CC BY-SA 4.0. <a href="https://www.kaggle.com/competitions/name-that-llm/data">Dataset and file descriptions</a></p>
+      </section>
+
+      <section aria-labelledby="timeline">
+        <h2 id="timeline">Timeline</h2>
+        <ul>
+          <li><time datetime="2026-10-14">October 14, 2026</time> — Competition opens.</li>
+          <li><time datetime="2027-01-06">January 6, 2027</time> — Deadline to accept the rules and to join or merge teams.</li>
+          <li><time datetime="2027-01-13">January 13, 2027</time> — Final submission deadline.</li>
+        </ul>
+        <p>Deadlines are at 23:59 UTC unless Kaggle specifies otherwise. The organizers may revise the schedule. <a href="https://www.kaggle.com/competitions/name-that-llm/overview/timeline">Official timeline</a></p>
+      </section>
+
+      <section aria-labelledby="evaluation">
+        <h2 id="evaluation">Evaluation</h2>
+        <p>Balanced accuracy is the mean recall across the 18 classes. For each model, divide the number of correctly attributed passages by the number of test passages it actually wrote, then average those 18 fractions. Each model carries equal weight despite differences in class sizes and in the mix of models on the public and private leaderboards.</p>
+        <p><strong>Balanced accuracy</strong> = (recall of model 1 + ··· + recall of model 18) ÷ 18.</p>
+        <h3 id="valid-labels">Valid labels</h3>
+        <div class="table-wrap competition-labels" role="region" aria-labelledby="valid-labels" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Provider</th><th scope="col">Model labels</th></tr></thead>
+            <tbody>
+              <tr><td>OpenAI</td><td><code>gpt-5.5</code>, <code>gpt-5.6-luna</code>, <code>gpt-5.6-sol</code>, <code>gpt-5.6-terra</code>, <code>gpt-6-astra</code></td></tr>
+              <tr><td>Google</td><td><code>gemini-3.1-pro-preview</code>, <code>gemini-3.6-flash</code>, <code>gemini-3.7-flash</code>, <code>gemini-3.8-flash</code></td></tr>
+              <tr><td>Anthropic</td><td><code>claude-fable-5</code>, <code>claude-opus-4-6</code>, <code>claude-opus-4-8</code>, <code>claude-opus-5</code>, <code>claude-sonnet-5</code></td></tr>
+              <tr><td>Qwen</td><td><code>qwen3.8-max</code></td></tr>
+              <tr><td>ZAI</td><td><code>glm-5.3</code>, <code>glm-5.3-flash</code></td></tr>
+              <tr><td>Moonshot AI</td><td><code>kimi-k3</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="submission">
+        <h2 id="submission">Submission file</h2>
+        <p>Read <code>/kaggle/input/competitions/name-that-llm/test.csv</code> in a Kaggle Notebook and write <code>submission.parquet</code> to its working directory. An interactive run uses sample rows. Kaggle reruns the submitted notebook on the full hidden test set of roughly 4,000 passages.</p>
+        <p>The Parquet file needs two columns, <code>id</code> and <code>model</code>. Include each test ID exactly once and pair it with one of the 18 labels above. Missing columns, nulls, duplicate IDs, and unknown labels invalidate a submission.</p>
+        <pre><code>import pandas as pd
+
+test = pd.read_csv("/kaggle/input/competitions/name-that-llm/test.csv")
+submission = test[["id"]].assign(model=predictions)
+submission.to_parquet("submission.parquet", index=False)</code></pre>
+      </section>
+
+      <section aria-labelledby="requirements">
+        <h2 id="requirements">Notebook requirements</h2>
+        <ul>
+          <li>Submit through a Kaggle Notebook with a runtime of at most nine hours on CPU or GPU.</li>
+          <li>Disable internet access for the scored run.</li>
+          <li>External data and pretrained models are allowed when they are freely and publicly available.</li>
+          <li>Produce <code>submission.parquet</code> as the notebook output.</li>
+        </ul>
+        <p><a href="https://www.kaggle.com/docs/competitions#code-competition-faq">Code Competition FAQ</a> · <a href="https://www.kaggle.com/code-competition-debugging">Notebook debugging guide</a></p>
+      </section>
+
+      <section aria-labelledby="participation">
+        <h2 id="participation">Participation and awards</h2>
+        <p>Kaggle hosts this featured code competition and lists awards for the top ten places, plus Kaggle points and medals. The official Overview shows counts for entrants, participants, teams, and submissions, and lists the Classification and Balanced Accuracy Score tags. <a href="https://www.kaggle.com/competitions/name-that-llm/overview/description">Official Overview and participation counters</a></p>
+        <p>On November 27, 2026, the Kaggle dashboard recorded 17,835 entrants, 8,040 participants, 7,289 teams, and 108,782 submissions.</p>
+      </section>
+
+      <section aria-labelledby="citation">
+        <h2 id="citation">Competition citation</h2>
+        <p>Yan, Yao, Martyna Plomecka, and Ashley Oldacre (2026). <cite>Name That LLM</cite>. Kaggle. <a href="https://www.kaggle.com/competitions/name-that-llm">Competition record</a></p>
+      </section>
+
+      <section aria-labelledby="leaderboard-progress">
+        <h2 id="leaderboard-progress">Public leaderboard after our first five submissions</h2>
+        <p>Aridio Silva reached <strong>739th place among 7,289 teams</strong> with a balanced accuracy score of <strong>0.724</strong> in the November 27, 2026 snapshot at 23:26:23 Brasília time. Eighty teams had that score in the snapshot.</p>
+        <p>In submission order, the five public scores were 0.724, 0.721, 0.715, 0.716, and 0.715.</p>
+        <figure>
+          <a href="/challenges/challenge003/assets/leaderboard-distribution-en.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size leaderboard chart"><img src="/challenges/challenge003/assets/leaderboard-distribution-en.png" alt="Public score distributions for three snapshots on November 27, 2026. The latest highlights Aridio Silva in 739th place, with a score of 0.724 shared by 80 teams." width="1840" height="1070" loading="lazy" decoding="async"></a>
+          <figcaption>Three public leaderboard snapshots taken at 14:49:07, 15:02:26, and 23:26:23 Brasília time. The curves show the number of teams sharing each score.<span class="figure-credit">© 2026 Aridio Silva</span></figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="architecture">
+        <h2 id="architecture">Solution architecture · UML sequence diagram</h2>
+        <p>The V1 diagram records revision 2 of Kaggle notebook version <code>374952652</code>. To prepare the notebook, the validation script produces out-of-fold results grouped by prompt and a JSON report. The build script then assembles the reference and variant cells in <code>notebook.ipynb</code>.</p>
+        <figure>
+          <a href="/challenges/challenge003/assets/sequence-v1.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size UML sequence diagram"><img src="/challenges/challenge003/assets/sequence-v1.png" alt="V1 sequence from notebook validation and build through the S10 ensemble, PB115 head and GLM queue, post-processing, and final Parquet audit." width="1920" height="1240" loading="lazy" decoding="async"></a>
+          <figcaption>V1 execution sequence on Kaggle. The original diagram is in Portuguese. The hidden-test flow is described in English below.<span class="figure-credit">© 2026 Aridio Silva</span></figcaption>
+        </figure>
+        <ol>
+          <li>The notebook sends the CSV and versioned assets to S10 and receives passage IDs and ensemble logits.</li>
+          <li>The PB115 head receives logits, training data, and a budget. It sends ranked passages and prefixes to the GLM queue, gets per-ID statistics from both GLM models, then returns posterior probabilities and votes.</li>
+          <li>The post-processing stage converts logits and intermediate predictions into final labels.</li>
+          <li>The notebook writes <code>submission.parquet</code>. Its final audit checks the file schema, IDs, and SHA-256 digest.</li>
+        </ol>
+      </section>
+      <nav class="challenge-distribution-links" aria-label="Competition resources">
+        <a class="button" href="/challenges/">All challenges</a>
+        <a class="button" href="https://www.kaggle.com/competitions/name-that-llm/leaderboard" target="_blank" rel="noopener noreferrer">Leaderboard</a>
+      </nav>
+    </article></section>
+  </main>
+    <footer class="site-footer footer-style-preview" id="footer">
+  <div class="shell">
+    <div class="footer-head">
+      <div class="footer-brand-lockup">
+        <img class="footer-sgaeia-logo" src="/assets/sgaeia-logo-transparent.png" alt="" aria-hidden="true" width="1254" height="1254" loading="lazy" decoding="async">
+        <a class="footer-wordmark footer-project-link" href="/sgaeia.html">SGAEIA</a>
+      </div>
+      <div class="footer-note">SGAEIA · Research on governed autonomous and distributed AI systems.</div>
+    </div>
+    <nav class="brand-links footer-name-links" aria-label="Research profiles and project links">
+      <a class="footer-profile-link" aria-label="GitHub" title="GitHub" href="https://github.com/aridiosilva" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong></a>
+      <a class="footer-profile-link" aria-label="ORCID" title="ORCID" href="https://orcid.org/0009-0008-2411-6995" target="_blank" rel="me noopener noreferrer"><strong>ORCID</strong></a>
+      <a class="footer-profile-link" aria-label="Google Scholar" title="Google Scholar" href="https://scholar.google.com/citations?user=rPn5O48AAAAJ" target="_blank" rel="noopener noreferrer"><strong>Google Scholar</strong></a>
+      <a class="footer-profile-link" aria-label="Zenodo author records" title="Zenodo" href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Silva%2C%20Aridio%22" target="_blank" rel="noopener noreferrer"><strong>Zenodo</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA Zenodo Community" title="SGAEIA — Zenodo Community" href="https://zenodo.org/communities/sgaeia" target="_blank" rel="noopener noreferrer"><strong>SGAEIA · Zenodo Community</strong></a>
+      <a class="footer-profile-link" aria-label="OpenAIRE" title="OpenAIRE" href="https://explore.openaire.eu/search/find?fv0=Aridio%20Silva&amp;f0=q" target="_blank" rel="noopener noreferrer"><strong>OpenAIRE</strong></a>
+      <a class="footer-profile-link" aria-label="Medium" title="Medium" href="https://medium.com/@aridiosilva" target="_blank" rel="noopener noreferrer"><strong>Medium</strong></a>
+      <a class="footer-profile-link" aria-label="Academia.edu" title="Academia.edu" href="https://independent.academia.edu/AridioSilva" target="_blank" rel="noopener noreferrer"><strong>Academia.edu</strong></a>
+      <a class="footer-profile-link" aria-label="DEV Community profile" title="DEV Community" href="https://dev.to/aridiosilva" target="_blank" rel="me noopener noreferrer"><strong>DEV Community</strong></a>
+      <a class="footer-profile-link" aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/aridio-silva-74997111/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA LinkedIn" title="SGAEIA LinkedIn" href="https://www.linkedin.com/company/sgaeia/" target="_blank" rel="noopener noreferrer"><strong>SGAEIA · LinkedIn</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA GitHub Repository" title="SGAEIA Repository" href="https://github.com/aridiosilva/SGAEIA" target="_blank" rel="noopener noreferrer"><strong>SGAEIA Repository</strong></a>
+      <a class="footer-profile-link" aria-label="Kaggle" title="Kaggle" href="https://www.kaggle.com/aridiosilva2" target="_blank" rel="noopener noreferrer"><strong>Kaggle</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA research artifact DOI" title="SGAEIA Research Artifact / DOI" href="https://doi.org/10.5281/zenodo.22557796" target="_blank" rel="noopener noreferrer"><strong>SGAEIA DOI</strong></a>
+    </nav>
+    <div class="footer-bottom">
+      <span>© 2026 Aridio Silva</span>
+      <span>Last updated on November 28, 2026</span>
+      <span>Autonomous AI. Governed by Design. Trusted by Evidence.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

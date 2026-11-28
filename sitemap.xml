@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://aridiosilva.com/challenges/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://aridiosilva.com/challenges/challenge001/assets/image_cover.webp</image:loc><image:title>SlothGuard — a lazy access reviewer</image:title><image:caption>© 2026 Aridio Silva</image:caption></image:image>
@@ -784,5 +784,29 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aridiosilva.com/challenges/challenge002/"/>
     <image:image><image:loc>https://aridiosilva.com/challenges/challenge002/assets/paper-cover-pt.png</image:loc><image:title>Reparo de software com agentes de IA sob orçamento limitado</image:title><image:caption>© 2026 Aridio Silva</image:caption></image:image>
     <image:image><image:loc>https://aridiosilva.com/challenges/challenge002/assets/leaderboard-progress-pt.png</image:loc><image:title>Gemma 4 public leaderboard progress - 20 November 2026</image:title><image:caption>© 2026 Aridio Silva</image:caption></image:image>
+  </url>
+  <url>
+    <loc>https://aridiosilva.com/challenges/challenge003/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aridiosilva.com/challenges/challenge003/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://aridiosilva.com/challenges/challenge003/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aridiosilva.com/challenges/challenge003/"/>
+    <image:image><image:loc>https://aridiosilva.com/challenges/challenge003/assets/name-that-llm-competition.png</image:loc><image:title>Name That LLM</image:title></image:image>
+    <image:image><image:loc>https://aridiosilva.com/challenges/challenge003/assets/leaderboard-distribution-en.png</image:loc><image:title>Name That LLM public leaderboard after five submissions</image:title></image:image>
+    <image:image><image:loc>https://aridiosilva.com/challenges/challenge003/assets/sequence-v1.png</image:loc><image:title>Name That LLM V1 UML sequence</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://aridiosilva.com/challenges/challenge003/pt/</loc>
+    <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aridiosilva.com/challenges/challenge003/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://aridiosilva.com/challenges/challenge003/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aridiosilva.com/challenges/challenge003/"/>
+    <image:image><image:loc>https://aridiosilva.com/challenges/challenge003/assets/name-that-llm-competition.png</image:loc><image:title>Name That LLM</image:title></image:image>
+    <image:image><image:loc>https://aridiosilva.com/challenges/challenge003/assets/leaderboard-distribution-pt.png</image:loc><image:title>Placar público de Name That LLM após cinco submissões</image:title></image:image>
+    <image:image><image:loc>https://aridiosilva.com/challenges/challenge003/assets/sequence-v1.png</image:loc><image:title>Name That LLM V1 UML sequence</image:title></image:image>
   </url>
 </urlset>
