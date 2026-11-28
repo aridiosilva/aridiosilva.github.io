@@ -795,7 +795,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aridiosilva.com/challenges/challenge003/"/>
     <image:image><image:loc>https://aridiosilva.com/challenges/challenge003/assets/name-that-llm-competition.png</image:loc><image:title>Name That LLM</image:title></image:image>
     <image:image><image:loc>https://aridiosilva.com/challenges/challenge003/assets/leaderboard-distribution-en.png</image:loc><image:title>Name That LLM public leaderboard after five submissions</image:title></image:image>
-    <image:image><image:loc>https://aridiosilva.com/challenges/challenge003/assets/sequence-v1.png</image:loc><image:title>Name That LLM V1 UML sequence</image:title></image:image>
+    <image:image><image:loc>https://aridiosilva.com/challenges/challenge003/assets/sequence-v1-en.png</image:loc><image:title>Name That LLM V1 UML sequence</image:title></image:image>
   </url>
   <url>
     <loc>https://aridiosilva.com/challenges/challenge003/pt/</loc>
