@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Defect report on the official code-submission harness — Google — The Gemma 4 Developer Agent — Aridio Silva</title>
+  <meta name="description" content="A technical audit of 34 observations in the Gemma 4 competition harness, with trace evidence, affected package versions, and proposed fixes.">
+  <meta name="author" content="Aridio Silva">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://aridiosilva.com/publications/gemma-4-harness-defect-report/">
+  <link rel="alternate" hreflang="en" href="https://aridiosilva.com/publications/gemma-4-harness-defect-report/">
+  <link rel="alternate" hreflang="pt-BR" href="https://aridiosilva.com/publications/gemma-4-harness-defect-report/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://aridiosilva.com/publications/gemma-4-harness-defect-report/">
+  <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+  <meta name="citation_title" content="Defect report on the official code-submission harness — Google — The Gemma 4 Developer Agent">
+  <meta name="citation_author" content="Silva, Aridio">
+  <meta name="citation_publication_date" content="2026/11/29">
+  <meta name="citation_language" content="en">
+  <meta name="citation_doi" content="10.5281/zenodo.24650857">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com; connect-src https://*.google-analytics.com https://www.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="describedby" href="/llms.txt" type="text/markdown">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Defect report on the official code-submission harness — Google — The Gemma 4 Developer Agent">
+  <meta property="og:description" content="A technical audit of 34 observations in the Gemma 4 competition harness, with trace evidence, affected package versions, and proposed fixes.">
+  <meta property="og:url" content="https://aridiosilva.com/publications/gemma-4-harness-defect-report/">
+  <meta property="og:image" content="https://aridiosilva.com/assets/gemma-4-harness-defect-report/competition.png">
+  <meta property="og:image:alt" content="Gemma 4 Developer Agent Competition banner">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;6..60,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/publications.css?v=20261012-14">
+  <link rel="stylesheet" href="/assets/article-header.css">
+  <link rel="stylesheet" href="/assets/article-accessibility.css">
+  <link rel="stylesheet" href="/assets/article20.css?v=20261014">
+  <link rel="stylesheet" href="/assets/article24.css?v=20261029-1">
+  <script defer src="/assets/article20-accessibility.js?v=20261014"></script>
+  <script defer src="/assets/analytics-consent.js?v=20261011"></script>
+  <link rel="stylesheet" href="/assets/fixed-site-header.css?v=20261029-2">
+  <link rel="stylesheet" href="/assets/editorial-hero.css?v=20261017-1">
+  <script defer src="/assets/fixed-site-header.js?v=20261016-1"></script>
+  <link rel="stylesheet" href="/assets/homepage-footer-preview.css?v=20261017-5">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "headline": "Defect report on the official code-submission harness — Google — The Gemma 4 Developer Agent", "description": "A technical audit of 34 observations in the Gemma 4 competition harness, with trace evidence, affected package versions, and proposed fixes.", "author": {"@type": "Person", "name": "Aridio Silva", "identifier": "https://orcid.org/0009-0008-2411-6995"}, "datePublished": "2026-11-29", "inLanguage": "en", "image": "https://aridiosilva.com/assets/gemma-4-harness-defect-report/competition.png", "license": "https://creativecommons.org/licenses/by/4.0/", "mainEntityOfPage": "https://aridiosilva.com/publications/gemma-4-harness-defect-report/", "citation": ["https://zenodo.org/records/24650857", "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762765"], "about": {"@type": "Thing", "name": "Google — The Gemma 4 Developer Agent", "url": "https://www.kaggle.com/competitions/gemma-4-developer-agent"}}</script>
+</head>
+<body class="article-page"><a class="skip" href="#main">Skip to main content</a><header class="site-header"><div class="shell header-inner"><a class="identity" href="/#top" aria-label="Aridio Silva home"><strong>Aridio Silva</strong><span>Independent Researcher · AI Systems Architecture</span></a><nav aria-label="Primary navigation"><a href="/">Home</a><a href="/sgaeia.html">SGAEIA</a><a href="/publications.html">Publications</a><a href="/infographics/">Infographics</a><a href="/challenges/">Challenges</a></nav><div class="reading-tools" role="group" aria-label="Reading controls"><button type="button" id="articleFontDecrease" aria-label="Decrease text size">A−</button><button type="button" id="articleFontIncrease" aria-label="Increase text size">A+</button><button type="button" id="articleEasyRead" aria-pressed="false">Easy read</button><button type="button" id="articleListen" aria-pressed="false">Listen</button></div></div></header><main id="main">
+  <section class="hero"><div class="shell article">
+    <h1>Defect report on the official code-submission harness</h1>
+    <p class="subtitle">Google — The Gemma 4 Developer Agent</p>
+    <p class="meta">Aridio Silva · <time datetime="2026-11-29">29 November 2026</time> · DOI 10.5281/zenodo.24650857</p>
+    <nav class="language-nav" aria-label="Report languages">
+      <a href="/publications/gemma-4-harness-defect-report/" lang="en" hreflang="en" aria-current="page">English</a>
+      <a href="/publications/gemma-4-harness-defect-report/pt/" lang="pt-BR" hreflang="pt-BR">Português</a>
+    </nav>
+  </div></section>
+  <section class="content"><article class="shell article article-body">
+    <p class="meta">Web summary · <a href="https://orcid.org/0009-0008-2411-6995" rel="author">ORCID 0009-0008-2411-6995</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <div class="links">
+      <a class="button primary" href="https://zenodo.org/records/24650857" target="_blank" rel="noopener noreferrer">Report on Zenodo</a>
+      <a class="button" href="https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762765" target="_blank" rel="noopener noreferrer">Report on Kaggle</a>
+      <a class="button" href="https://www.kaggle.com/competitions/gemma-4-developer-agent" target="_blank" rel="noopener noreferrer">Competition homepage</a>
+    </div>
+    <figure class="article-figure">
+      <img src="/assets/gemma-4-harness-defect-report/competition.png" alt="Gemma 4 Developer Agent Competition banner" width="560" height="280" decoding="async">
+    </figure>
+    <nav class="article-contents" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#evidence">Observed effects</a></li>
+        <li><a href="#findings">Summary by defect</a></li>
+        <li><a href="#environment">Environment and versions</a></li>
+        <li><a href="#method">Method and limitations</a></li>
+      </ol>
+    </nav>
+    <h2 id="overview">Overview</h2>
+  <p>This report examines the official harness that runs and scores code submissions in the Google Gemma 4 Developer Agent competition. It was prepared for Kaggle Support after an investigation into agent sessions that ended without a usable patch. The audit identified 34 observations across five packages. Six were confirmed, 22 were considered plausible, and six remained unverified.</p>
+  <p>On 27 November 2026, the public leaderboard snapshot recorded 19 teams at 0.24, 150 at 0.22, and 713 at 0.20. No team among the 6,947 listed had a higher score on that date. A score of 0.24 represented 14 of the 58 scored tasks. The report describes a separate metric correction that led to rescoring and treats possible compression at the top of the leaderboard as a hypothesis. The contribution of harness defects to the scores remains uncertain.</p>
+
+  <h2 id="evidence">Observed effects</h2>
+  <h3>Verification and test setup</h3>
+  <p>An installed wheel can cause tests to import a different copy of the package from the one the agent patched. In 13 of 23 inspected test outputs, the import resolved to <code>site-packages</code>. In a separate local replay, reference patches failed on 18 of 76 tasks. Both measurements came from local Docker replays with a different environment from Kaggle's scoring setup. Other findings concern dependency selection, test configuration, and the loss of patches during verification.</p>
+  <h3>Interrupted sessions</h3>
+  <p>Context-length errors ended 5 of 240 observed run outcomes with an empty patch. In a separate trace count, 34 of 193 unique traces exhausted their turn budget without a later submission. Reporting the remaining budget and retaining diagnostics would give agents more opportunity to complete or preserve their work.</p>
+  <h3>Lost tool calls</h3>
+  <p>The report found 111 malformed edit calls out of 314, across 15 of 75 unique traces. All six traces with seven or more malformed calls were unresolved. The observed association does not establish how many outcomes those calls changed. The proposed changes would make parser failures and invalid arguments explicit.</p>
+
+  <h2 id="findings">Summary by defect</h2>
+  <p>The table covers the 28 confirmed and plausible observations. The audit rated severity separately from the strength of the evidence. The six unverified observations are M13, M17, M21, M24, M33, and M36.</p>
+  <div class="article-table-wrap" role="region" aria-labelledby="findings" tabindex="0">
+    <table aria-labelledby="findings">
+      <thead><tr><th scope="col">ID</th><th scope="col">Package</th><th scope="col">Severity</th><th scope="col">Evidence</th><th scope="col">Finding</th><th scope="col">Proposed fix</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">M01</th><td><code>adk_eval_core</code></td><td>High</td><td>Confirmed</td><td>Context-length errors end the session</td><td>Fit completion limits to the context window and allow compaction with a retry.</td></tr>
+        <tr><th scope="row">M08</th><td><code>vLLM</code></td><td>High</td><td>Confirmed</td><td>The tool-call parser can return fragmented arguments</td><td>Reject ambiguous or incomplete argument structures and report the parse failure.</td></tr>
+        <tr><th scope="row">M09</th><td><code>vLLM</code></td><td>Medium</td><td>Plausible</td><td>Array parsing can stall the request</td><td>Ensure the parser advances or exits on invalid input.</td></tr>
+        <tr><th scope="row">M06</th><td><code>vLLM</code></td><td>Low</td><td>Plausible</td><td>Malformed tool calls receive a misleading truncation warning</td><td>Use the finish reason to distinguish truncation from invalid syntax.</td></tr>
+        <tr><th scope="row">M26</th><td><code>swegemma</code></td><td>High</td><td>Confirmed</td><td>An installed wheel can shadow the patched workspace</td><td>Verify that imports resolve to the package under test in the workspace.</td></tr>
+        <tr><th scope="row">M28</th><td><code>swegemma</code></td><td>High</td><td>Confirmed</td><td>Test dependencies and plugins can differ from snapshot requirements</td><td>Pin compatible dependencies, include required plugins, and surface setup failures.</td></tr>
+        <tr><th scope="row">M29</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Verification changes the pytest configuration</td><td>Preserve repository settings and use consistent configuration in both phases.</td></tr>
+        <tr><th scope="row">M10</th><td><code>google_adk</code></td><td>Medium</td><td>Confirmed</td><td>Unknown tool arguments are silently discarded</td><td>Report unexpected arguments and identify required arguments that are missing.</td></tr>
+        <tr><th scope="row">M14</th><td><code>swegemma</code></td><td>Medium</td><td>Confirmed</td><td>Protected-path filtering can empty a submitted patch silently</td><td>Report removed paths and signal when the filtered patch is empty.</td></tr>
+        <tr><th scope="row">M30</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Whole-file status can misclassify required test cases</td><td>Evaluate the exact required test cases and validate structured results.</td></tr>
+        <tr><th scope="row">M15</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>The agent cannot see its remaining turn budget</td><td>Expose the remaining turns and warn when the limit is near.</td></tr>
+        <tr><th scope="row">M16</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>A hard session timeout can end work without warning</td><td>Send a soft warning while the agent still has time to preserve its work.</td></tr>
+        <tr><th scope="row">M07</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>A fixed reminder budget can end sessions early</td><td>Make the budget configurable and count tool-call failures separately.</td></tr>
+        <tr><th scope="row">M34</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>Instruction rendering can duplicate the problem statement</td><td>Validate placeholders and include the problem statement once.</td></tr>
+        <tr><th scope="row">M18</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Command timeouts discard captured output</td><td>Return a bounded portion of captured diagnostic output on timeout.</td></tr>
+        <tr><th scope="row">M19</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Command output can be silently truncated or duplicated</td><td>Mark truncation, keep the beginning and end, and return the output once.</td></tr>
+        <tr><th scope="row">M11</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>Edits after patch submission can be lost</td><td>Refresh the snapshot or warn when the working tree changes after submission.</td></tr>
+        <tr><th scope="row">M25</th><td><code>adk_eval_core</code></td><td>Medium</td><td>Plausible</td><td>Fallback editing can silently transform replacement text</td><td>Preserve the replacement text and give actionable feedback when a match fails.</td></tr>
+        <tr><th scope="row">M32</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Evaluation exceptions can discard a produced patch</td><td>Preserve the patch and any available verification result when reporting an error.</td></tr>
+        <tr><th scope="row">M20</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>The command timeout also limits container setup</td><td>Use a separate setup timeout and classify installation failures as environment errors.</td></tr>
+        <tr><th scope="row">M37</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Some submission settings are silently ignored</td><td>Validate the configuration and fail early on compilation errors.</td></tr>
+        <tr><th scope="row">M38</th><td><code>adk_submission</code></td><td>Medium</td><td>Plausible</td><td>Inference health is checked at startup only</td><td>Recheck server health and recover from service failures between tasks.</td></tr>
+        <tr><th scope="row">M04</th><td><code>adk_submission</code></td><td>Low</td><td>Plausible</td><td>Reasoning-budget enforcement depends on configuration</td><td>Validate that the requested budget and reasoning configuration are compatible.</td></tr>
+        <tr><th scope="row">M02</th><td><code>google_adk</code></td><td>Low</td><td>Plausible</td><td>Compaction can rely on an outdated token count</td><td>Include events that occurred after the last usage measurement.</td></tr>
+        <tr><th scope="row">M03</th><td><code>adk_submission</code></td><td>Low</td><td>Plausible</td><td>Prior reasoning can increase prompt size across turns</td><td>Document the default and review whether agents need the prior reasoning replayed.</td></tr>
+        <tr><th scope="row">M05</th><td><code>vLLM</code></td><td>Low</td><td>Plausible</td><td>Tool calls outside the expected channel can be dropped</td><td>Detect misplaced calls and provide targeted feedback.</td></tr>
+        <tr><th scope="row">M22</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>File-reading diagnostics can misstate the returned line range</td><td>Normalize input paths, recalculate the last line, and mark truncation.</td></tr>
+        <tr><th scope="row">M23</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>The file-writing scope produces a misleading error message</td><td>Explain the workspace write boundary and document permitted scratch locations.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="environment">Environment and versions</h2>
+  <p>The audit examined the installed wheels listed below. The harness served Gemma 4 through vLLM with a 32,768-token context window.</p>
+  <div class="article-table-wrap" role="region" aria-labelledby="environment" tabindex="0">
+    <table aria-labelledby="environment">
+      <thead><tr><th scope="col">Package</th><th scope="col">Wheel</th><th scope="col">SHA-256</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">swegemma 0.2.11</th><td><code>swegemma-0.2.11-py3-none-any.whl</code></td><td><code>9ad876581f3acde8ec3c369858f0834e2b9f41a3cffce3ca42f09cb090aea9d3</code></td></tr>
+        <tr><th scope="row">adk_submission 0.2.13</th><td><code>adk_submission-0.2.13-py3-none-any.whl</code></td><td><code>f156f0bd84580ccb9334726d114d7a5481f16d3a6e2887cc4d276ced0ef8d99d</code></td></tr>
+        <tr><th scope="row">adk_eval_core 0.1.0</th><td><code>adk_eval_core-0.1.0-py3-none-any.whl</code></td><td><code>e614e1b2fe8d886a634871e4c57f9887e1cc66e8c27300f8503a43c6e3ca82f3</code></td></tr>
+        <tr><th scope="row">google_adk 1.36.1</th><td><code>google_adk-1.36.1-py3-none-any.whl</code></td><td><code>1a2f6868c509e3151fb0de3575a7d18b45c338be86f420924dad74e7193631a0</code></td></tr>
+        <tr><th scope="row">vLLM 0.19.1</th><td><code>vllm-0.19.1-cp38-abi3-manylinux_2_31_x86_64.whl</code></td><td><code>73c69bafca24fbdad44690c44d6c6446514351e6f3cc9a6057cba05e66051310</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="method">Method and limitations</h2>
+  <p>The author reviewed the installed Python source, checked findings against traces from his Kaggle runs, and used local Docker replays for selected observations. Trace counts were deduplicated by SHA-256. Denominators vary with the artifacts available for each finding. A plausible finding has supporting code evidence, but its effect on resolution was not isolated in a controlled experiment. The hidden evaluation set and server-side logs were unavailable to the author.</p>
+  <p>The report proposes measuring the pass rate of reference patches in the official scoring environment, rescoring existing submissions after verification fixes, and comparing per-task outcomes with the same agent after session and parsing fixes.</p>
+  </article></section>
+</main>
+<footer class="site-footer footer-style-preview" id="footer">
+  <div class="shell">
+    <div class="footer-head">
+      <div class="footer-brand-lockup">
+        <img class="footer-sgaeia-logo" src="/assets/sgaeia-logo-transparent.png" alt="" aria-hidden="true" width="1254" height="1254" loading="lazy" decoding="async">
+        <a class="footer-wordmark footer-project-link" href="/sgaeia.html">SGAEIA</a>
+      </div>
+      <div class="footer-note">SGAEIA · Research on governed autonomous and distributed AI systems.</div>
+    </div>
+
+    <nav class="brand-links footer-name-links" aria-label="Research profiles and project links">
+      <a class="footer-profile-link" aria-label="GitHub" title="GitHub" href="https://github.com/aridiosilva" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong></a>
+      <a class="footer-profile-link" aria-label="ORCID" title="ORCID" href="https://orcid.org/0009-0008-2411-6995" target="_blank" rel="me noopener noreferrer"><strong>ORCID</strong></a>
+      <a class="footer-profile-link" aria-label="Google Scholar" title="Google Scholar" href="https://scholar.google.com/citations?user=rPn5O48AAAAJ" target="_blank" rel="noopener noreferrer"><strong>Google Scholar</strong></a>
+      <a class="footer-profile-link" aria-label="Zenodo author records" title="Zenodo" href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Silva%2C%20Aridio%22" target="_blank" rel="noopener noreferrer"><strong>Zenodo</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA Zenodo Community" title="SGAEIA — Zenodo Community" href="https://zenodo.org/communities/sgaeia" target="_blank" rel="noopener noreferrer"><strong>SGAEIA · Zenodo Community</strong></a>
+      <a class="footer-profile-link" aria-label="OpenAIRE" title="OpenAIRE" href="https://explore.openaire.eu/search/find?fv0=Aridio%20Silva&amp;f0=q" target="_blank" rel="noopener noreferrer"><strong>OpenAIRE</strong></a>
+      <a class="footer-profile-link" aria-label="Medium" title="Medium" href="https://medium.com/@aridiosilva" target="_blank" rel="noopener noreferrer"><strong>Medium</strong></a>
+      <a class="footer-profile-link" aria-label="Academia.edu" title="Academia.edu" href="https://independent.academia.edu/AridioSilva" target="_blank" rel="noopener noreferrer"><strong>Academia.edu</strong></a>
+      <a class="footer-profile-link" aria-label="DEV Community profile" title="DEV Community" href="https://dev.to/aridiosilva" target="_blank" rel="me noopener noreferrer"><strong>DEV Community</strong></a>
+      <a class="footer-profile-link" aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/aridio-silva-74997111/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA LinkedIn" title="SGAEIA LinkedIn" href="https://www.linkedin.com/company/sgaeia/" target="_blank" rel="noopener noreferrer"><strong>SGAEIA · LinkedIn</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA GitHub Repository" title="SGAEIA Repository" href="https://github.com/aridiosilva/SGAEIA" target="_blank" rel="noopener noreferrer"><strong>SGAEIA Repository</strong></a>
+      <a class="footer-profile-link" aria-label="Kaggle" title="Kaggle" href="https://www.kaggle.com/aridiosilva2" target="_blank" rel="noopener noreferrer"><strong>Kaggle</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA research artifact DOI" title="SGAEIA Research Artifact / DOI" href="https://doi.org/10.5281/zenodo.22557796" target="_blank" rel="noopener noreferrer"><strong>SGAEIA DOI</strong></a>
+    </nav>
+
+    <div class="footer-bottom">
+      <span>© 2026 Aridio Silva · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+      <span>Last updated: 29 November 2026</span>
+      <span>Autonomous AI. Governed by Design. Trusted by Evidence.</span>
+    </div>
+  </div>
+</footer></body></html>

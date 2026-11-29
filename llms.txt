@@ -40,6 +40,11 @@ The primary research themes are Agentic AI, multi-agent systems, AI security, Ze
 - [SlothGuard — full demo](https://youtu.be/9JlqE3jBITk): Full demonstration video with English captions.
 ## Publication index
 
+- [Gemma 4 harness defect report — English](https://aridiosilva.com/publications/gemma-4-harness-defect-report/): A technical audit of 34 observations in the Gemma 4 competition harness, with trace evidence, affected package versions, and proposed fixes.
+- [Relatório de defeitos do harness Gemma 4 — Português](https://aridiosilva.com/publications/gemma-4-harness-defect-report/pt/): Auditoria técnica de 34 observações no harness da competição Gemma 4, com evidências de traces, versões dos pacotes e correções propostas.
+- [Gemma 4 harness defect report — Zenodo](https://zenodo.org/records/24650857): Archived report, DOI 10.5281/zenodo.24650857.
+- [Gemma 4 harness defect report — Kaggle discussion](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762765): Publication in the competition forum.
+
 - [Single-Turn and Multi-Turn Interactions in Frontier Generative AI Models (LLMs) — Article 25, English](https://aridiosilva.com/publications/artigo25/): A critical narrative review of conversational state, token cost, reliability, security, governed routing, and trajectory-level evidence in single-turn and multi-turn LLM interactions. Complete edition, published 1 November 2026; version 1.0; CC BY 4.0; DOI 10.5281/zenodo.23867630.
 - [Article 25 — EN PDF](https://aridiosilva.com/assets/article25/article25-en.pdf): Original archived 30-page PDF.
 - [Interações de Turno Único e de Múltiplos Turnos em Modelos de AI Generativa de Fronteira (LLMs) — Article 25, Português](https://aridiosilva.com/publications/artigo25/pt/): Uma revisão narrativa crítica de estado conversacional, custo de tokens, confiabilidade, segurança, roteamento governado e evidências de trajetória em interações de turno único e múltiplos turnos com LLMs. Complete edition, published 1 November 2026; version 1.0; CC BY 4.0; DOI 10.5281/zenodo.23867630.
