@@ -42,6 +42,8 @@ The primary research themes are Agentic AI, multi-agent systems, AI security, Ze
 
 - [Gemma 4 harness defect report — English](https://aridiosilva.com/publications/gemma-4-harness-defect-report/): A technical audit of 34 observations in the Gemma 4 competition harness, with trace evidence, affected package versions, and proposed fixes.
 - [Relatório de defeitos do harness Gemma 4 — Português](https://aridiosilva.com/publications/gemma-4-harness-defect-report/pt/): Auditoria técnica de 34 observações no harness da competição Gemma 4, com evidências de traces, versões dos pacotes e correções propostas.
+- [Gemma 4 harness defect report — PDF](https://aridiosilva.com/assets/gemma-4-harness-defect-report/harness-defect-report-en-web.pdf): PDF of the English web edition.
+- [Relatório de defeitos do harness Gemma 4 — PDF](https://aridiosilva.com/assets/gemma-4-harness-defect-report/relatorio-defeitos-harness-pt-web.pdf): PDF da edição web em português.
 - [Gemma 4 harness defect report — Zenodo](https://zenodo.org/records/24650857): Archived report, DOI 10.5281/zenodo.24650857.
 - [Gemma 4 harness defect report — Kaggle discussion](https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762765): Publication in the competition forum.
 

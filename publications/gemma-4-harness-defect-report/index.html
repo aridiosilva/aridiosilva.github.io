@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Defect report on the official code-submission harness — Google — The Gemma 4 Developer Agent — Aridio Silva</title>
-  <meta name="description" content="A technical audit of 34 observations in the Gemma 4 competition harness, with trace evidence, affected package versions, and proposed fixes.">
+  <meta name="description" content="The detailed Gemma 4 competition harness audit, with 34 findings, tables, evidence, fixes, and references.">
   <meta name="author" content="Aridio Silva">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://aridiosilva.com/publications/gemma-4-harness-defect-report/">
@@ -17,6 +17,7 @@
   <meta name="citation_author" content="Silva, Aridio">
   <meta name="citation_publication_date" content="2026/11/29">
   <meta name="citation_language" content="en">
+  <meta name="citation_pdf_url" content="https://aridiosilva.com/assets/gemma-4-harness-defect-report/harness-defect-report-en-web.pdf">
   <meta name="citation_doi" content="10.5281/zenodo.24650857">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com; connect-src https://*.google-analytics.com https://www.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -24,7 +25,7 @@
   <link rel="describedby" href="/llms.txt" type="text/markdown">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Defect report on the official code-submission harness — Google — The Gemma 4 Developer Agent">
-  <meta property="og:description" content="A technical audit of 34 observations in the Gemma 4 competition harness, with trace evidence, affected package versions, and proposed fixes.">
+  <meta property="og:description" content="The detailed Gemma 4 competition harness audit, with 34 findings, tables, evidence, fixes, and references.">
   <meta property="og:url" content="https://aridiosilva.com/publications/gemma-4-harness-defect-report/">
   <meta property="og:image" content="https://aridiosilva.com/assets/gemma-4-harness-defect-report/competition.png">
   <meta property="og:image:alt" content="Gemma 4 Developer Agent Competition banner">
@@ -44,7 +45,7 @@
   <link rel="stylesheet" href="/assets/editorial-hero.css?v=20261017-1">
   <script defer src="/assets/fixed-site-header.js?v=20261016-1"></script>
   <link rel="stylesheet" href="/assets/homepage-footer-preview.css?v=20261017-5">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "headline": "Defect report on the official code-submission harness — Google — The Gemma 4 Developer Agent", "description": "A technical audit of 34 observations in the Gemma 4 competition harness, with trace evidence, affected package versions, and proposed fixes.", "author": {"@type": "Person", "name": "Aridio Silva", "identifier": "https://orcid.org/0009-0008-2411-6995"}, "datePublished": "2026-11-29", "inLanguage": "en", "image": "https://aridiosilva.com/assets/gemma-4-harness-defect-report/competition.png", "license": "https://creativecommons.org/licenses/by/4.0/", "mainEntityOfPage": "https://aridiosilva.com/publications/gemma-4-harness-defect-report/", "citation": ["https://zenodo.org/records/24650857", "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762765"], "about": {"@type": "Thing", "name": "Google — The Gemma 4 Developer Agent", "url": "https://www.kaggle.com/competitions/gemma-4-developer-agent"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Report", "headline": "Defect report on the official code-submission harness — Google — The Gemma 4 Developer Agent", "description": "The detailed Gemma 4 competition harness audit, with 34 findings, tables, evidence, fixes, and references.", "author": {"@type": "Person", "name": "Aridio Silva", "identifier": "https://orcid.org/0009-0008-2411-6995"}, "datePublished": "2026-11-29", "inLanguage": "en", "image": "https://aridiosilva.com/assets/gemma-4-harness-defect-report/competition.png", "license": "https://creativecommons.org/licenses/by/4.0/", "mainEntityOfPage": "https://aridiosilva.com/publications/gemma-4-harness-defect-report/", "citation": ["https://zenodo.org/records/24650857", "https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762765"], "about": {"@type": "Thing", "name": "Google — The Gemma 4 Developer Agent", "url": "https://www.kaggle.com/competitions/gemma-4-developer-agent"}}</script>
 </head>
 <body class="article-page"><a class="skip" href="#main">Skip to main content</a><header class="site-header"><div class="shell header-inner"><a class="identity" href="/#top" aria-label="Aridio Silva home"><strong>Aridio Silva</strong><span>Independent Researcher · AI Systems Architecture</span></a><nav aria-label="Primary navigation"><a href="/">Home</a><a href="/sgaeia.html">SGAEIA</a><a href="/publications.html">Publications</a><a href="/infographics/">Infographics</a><a href="/challenges/">Challenges</a></nav><div class="reading-tools" role="group" aria-label="Reading controls"><button type="button" id="articleFontDecrease" aria-label="Decrease text size">A−</button><button type="button" id="articleFontIncrease" aria-label="Increase text size">A+</button><button type="button" id="articleEasyRead" aria-pressed="false">Easy read</button><button type="button" id="articleListen" aria-pressed="false">Listen</button></div></div></header><main id="main">
   <section class="hero"><div class="shell article">
@@ -57,93 +58,1404 @@
     </nav>
   </div></section>
   <section class="content"><article class="shell article article-body">
-    <p class="meta">Web summary · <a href="https://orcid.org/0009-0008-2411-6995" rel="author">ORCID 0009-0008-2411-6995</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    <p class="meta">Web edition · <a href="https://orcid.org/0009-0008-2411-6995" rel="author">ORCID 0009-0008-2411-6995</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
     <div class="links">
       <a class="button primary" href="https://zenodo.org/records/24650857" target="_blank" rel="noopener noreferrer">Report on Zenodo</a>
       <a class="button" href="https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762765" target="_blank" rel="noopener noreferrer">Report on Kaggle</a>
       <a class="button" href="https://www.kaggle.com/competitions/gemma-4-developer-agent" target="_blank" rel="noopener noreferrer">Competition homepage</a>
+      <a class="button" href="/assets/gemma-4-harness-defect-report/harness-defect-report-en-web.pdf" download>Download web edition PDF</a>
     </div>
+    <p class="meta report-edition-note">This edition presents the findings and fixes. The parser-stall finding and Appendix B were adapted to guide remediation.</p>
     <figure class="article-figure">
       <img src="/assets/gemma-4-harness-defect-report/competition.png" alt="Gemma 4 Developer Agent Competition banner" width="560" height="280" decoding="async">
     </figure>
-    <nav class="article-contents" aria-label="Contents">
-      <h2>Contents</h2>
-      <ol>
-        <li><a href="#overview">Overview</a></li>
-        <li><a href="#evidence">Observed effects</a></li>
-        <li><a href="#findings">Summary by defect</a></li>
-        <li><a href="#environment">Environment and versions</a></li>
-        <li><a href="#method">Method and limitations</a></li>
-      </ol>
-    </nav>
-    <h2 id="overview">Overview</h2>
-  <p>This report examines the official harness that runs and scores code submissions in the Google Gemma 4 Developer Agent competition. It was prepared for Kaggle Support after an investigation into agent sessions that ended without a usable patch. The audit identified 34 observations across five packages. Six were confirmed, 22 were considered plausible, and six remained unverified.</p>
-  <p>On 27 November 2026, the public leaderboard snapshot recorded 19 teams at 0.24, 150 at 0.22, and 713 at 0.20. No team among the 6,947 listed had a higher score on that date. A score of 0.24 represented 14 of the 58 scored tasks. The report describes a separate metric correction that led to rescoring and treats possible compression at the top of the leaderboard as a hypothesis. The contribution of harness defects to the scores remains uncertain.</p>
+    <p><strong>Author:</strong> Aridio Silva — Independent Researcher, Brazil — ORCID 0009-0008-2411-6995<br>
+<strong>Preferred citation:</strong> Silva, Aridio<br>
+<strong>Copyright:</strong> © 2026 Aridio Silva. This work is licensed under the Creative Commons Attribution 4.0 International License (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).<br>
+<strong>DOI:</strong> <a href="https://doi.org/10.5281/zenodo.24650857" target="_blank" rel="noopener noreferrer">10.5281/zenodo.24650857</a></p>
+    <p><em>Note: the content of this report was also published in the competition's Kaggle discussion forum at <a href="https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762765" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762765</a>.</em></p>
+    <p><strong>Note:</strong> This report is addressed to the Kaggle Support Team. It identifies defects in the source code of the Gemma 4 competition harness. Each one is described with its location, its observed effect, and a suggested fix, so that it can be corrected in the harness code. Fixing these problems would let agents resolve the competition tasks at a level that genuinely serves the objective of this competition.</p>
+    <p>Preparing this report took a substantial analysis of the harness source code. The goal was to find the root causes behind the persistently low competition scores, which have been a source of frustration for all of us competitors. Unfortunately, the competition format does not allow participants to provide or run their own Python code during submission. As a result, these defects cannot be worked around on my side and can only be resolved in the harness itself.</p>
+    <nav class="article-contents" aria-label="Contents"><h2>Contents</h2><ol><li><a href="#observation">1. The observation</a></li><li><a href="#thesis">2. Thesis and its bounds</a></li><li><a href="#effects">3. How the defects reduce the resolved count</a></li><li><a href="#scores">4. Why this compresses the top</a></li><li><a href="#validation">5. What would confirm or refute the hypothesis</a></li><li><a href="#purpose">6. Purpose</a></li><li><a href="#summary">7. Summary</a></li><li><a href="#environment">8. Environment and versions</a></li><li><a href="#method">9. Method and limitations</a></li><li><a href="#findings">10. Findings by source file</a></li><li><a href="#unverified">Appendix A — Unverified observations</a></li><li><a href="#diagnostics">Appendix B — Reproduction aids (optional)</a></li><li><a href="#references">References</a></li></ol></nav>
+    <h2 id="observation">1. The observation</h2>
+    <p>As of 27 November 2026, the public leaderboard of the Google – The Gemma 4 Developer Agent competition showed 19 teams at 0.24, 150 at 0.22 and 713 at 0.20, and no team above 0.24 among 6 947 teams; 0.24 corresponds to 14 of the 58 scored tasks <a href="#ref-1">[1]</a>, <a href="#ref-2">[2]</a>. One team showed 0.29 until 18 November; in discussion 760126 Kaggle staff stated that a metric bug had allowed improperly high scores, that it was fixed and that affected submissions were rescored <a href="#ref-3">[3]</a>. A participant reported that the former 0.29 account then passed through 0.22, 0.05 and 0.17, which staff attributed to database syncing <a href="#ref-4">[4]</a>; neither source names the team, so linking the fix and that account to the 0.29 team is my strong inference <a href="#ref-1">[1]</a>. Since then no team exceeds 0.24 <a href="#ref-1">[1]</a>.</p>
+    <h2 id="thesis">2. Thesis and its bounds</h2>
+    <p>Why do the strongest teams, with different agents and prompts, converge on the same narrow band? My thesis is that defects in the official code-submission harness depress the number of tasks counted as resolved for every team: verification and environment defects do so independently of agent quality, while session and parsing defects bite harder or softer depending on agent behaviour. Together they contribute to compressing the top of the leaderboard (hypothesis). This is a contribution, not a hard cap: a cap of 14 tasks would require that no further task be resolvable by anyone, which the code does not support. My own test of the hypothesis "nobody passes 0.24 because of harness bugs" refuted it as a hard ceiling and left it undetermined as a partial contribution <a href="#ref-1">[1]</a>. The leaderboard tail suggests at most a soft ceiling (my calculation): the ratios between neighbouring score steps (713/150 and 150/19) predict a few teams at 0.25 or more, so observing none is unlikely but possible <a href="#ref-1">[1]</a>.</p>
+    <p>I do not know whether the bugs observed in the modules that make up the Gemma 4 competition harness are intentional or not. Intent is unknown and outside the scope of this note; the argument rests only on the observed behaviour of the installed code.</p>
+    <h2 id="effects">3. How the defects reduce the resolved count</h2>
+    <p>The defects come from a static reading of the installed harness wheels, checked against traces of my own runs of the official harness on Kaggle and, for some items, against local Docker replays that are not in parity with Kaggle <a href="#ref-5">[5]</a>, <a href="#ref-6">[6]</a>. Of 34 items, six are confirmed (M01, M08, M10, M14, M26, M28); 22 are plausible (code behaviour confirmed in full or in part, outcome effect not isolated by a controlled experiment); six are not verified (see below) <a href="#ref-5">[5]</a>, <a href="#ref-6">[6]</a>. They act through three mechanisms.</p>
+    <p><strong>A correct patch counted as a failure.</strong> M26: base-wheel injection can shadow the editable workspace package, so tests import installed code instead of the patched workspace; in 13 of 23 inspected test outputs the package came from site-packages, never from the workspace (local Docker, non-parity) <a href="#ref-6">[6]</a>. M28: test dependencies are injected at the highest version, test plugins are skipped and setup failures are swallowed, so tests can fail whatever the patch; in my local Docker replay (non-parity) the gold patch failed in 18 of 76 tasks <a href="#ref-6">[6]</a>. M29 overwrites the workspace <code>pytest.ini</code> and always disables the anyio plugin; M30 requires the whole test file to exit 0 and matches required nodes by prefix; M14 silently strips files classed as protected test or configuration paths from the submitted patch, leaving it empty when only such files were edited; M11 ignores edits made after <code>submit_patch</code>; M32 discards a produced patch when evaluation raises an exception <a href="#ref-5">[5]</a>. Each can turn a working fix into an unresolved task. A participant in forum 762302 reports that 74 of 129 public gold patches resolve in a plain Kaggle notebook and 124 of 129 in a prepared Docker environment <a href="#ref-7">[7]</a>; this is an unverified, offline measurement, not one of the scoring environment.</p>
+    <p><strong>Sessions cut short.</strong> M01: a context-length HTTP 400 from vLLM ends the session without recovery; 5 of 240 of my run outcomes stopped this way, all with an empty patch <a href="#ref-6">[6]</a>. M15 counts the turn budget per model call but never shows its balance to the agent; 34 of 193 unique traces exhausted it with no later submission <a href="#ref-6">[6]</a>. M16 leaves the time gate effectively unreachable, so the hard timeout cuts the session without warning; M07 ends the session after three nudges for text-only turns even with budget left; M38 never re-checks a dead inference engine after startup <a href="#ref-5">[5]</a>.</p>
+    <p><strong>Tool calls lost in parsing.</strong> M08: the Gemma 4 tool-call parser in vLLM fragments code-like arguments into spurious keys; 111 of 314 <code>edit_file</code> calls were malformed in 15 of 75 unique traces, and all 6 traces with seven or more malformed calls were unresolved (association only) <a href="#ref-6">[6]</a>. M10 drops unknown arguments silently behind a generic error; M09 can stall a request while parsing malformed arrays; M06 and M05 turn malformed or misplaced tool calls into lost turns <a href="#ref-5">[5]</a>. Each lost edit spends turns and time the agent needed to reach a tested patch.</p>
+    <p>Other items (M18, M19, M20, M22, M23, M25, M34, M37, M02, M03, M04) waste turns, time or diagnostic output, or are latent <a href="#ref-5">[5]</a>. Six (M13, M17, M21, M24, M33, M36) remain unverified, without reproduction or outcome evidence, and are excluded from this argument <a href="#ref-5">[5]</a>.</p>
+    <h2 id="scores">4. Why this compresses the top</h2>
+    <p>These mechanisms are present in every submission's evaluation, and the verification ones affect every agent alike. In my interpretation, no agent can recover a task whose verification tests the wrong code or lacks a dependency, so better agents push against a shared unreachable residue, which is the shape of a soft ceiling. The cost of verification and environment defects on the 58 scored tasks is unknown: my reconciliation kept a wide range of 0 to about 30 tasks with no defensible central value, and an earlier extrapolation from non-comparable denominators gave 4 to 14 <a href="#ref-8">[8]</a>. Competing explanations, which are hypotheses and which the leaderboard cannot separate from the defects, are the capacity of the quantised 31B model, similar public recipes submitted by thousands of teams, and best-of-N selection over noisy scores <a href="#ref-1">[1]</a>, <a href="#ref-9">[9]</a>.</p>
+    <h2 id="validation">5. What would confirm or refute the hypothesis</h2>
+    <p>Three measurements would decide it: the organiser's gold-patch pass rate inside the scoring environment; a rescoring of existing submissions with M26, M28, M29 and M30 fixed; and per-task resolution with M01, M08 and M15 fixed under the same agent. A material rise of top scores would confirm the contribution; no change would refute it.</p>
+    <h2 id="purpose">6. Purpose</h2>
+    <p>Participants cannot modify the harness that runs code submissions. While studying why agent sessions ended without a usable patch, I read the installed harness source and found behaviours that look like defects: some lose or silently alter the agent's work, some end a session early, and some make the test run exercise code other than the patched workspace. This report lists them per source file, with the exact code, the trigger, the observed effect and a minimal suggested fix, so that the maintainers can check each one quickly. It contains only facts about the harness code and about the behaviour I observed while running it; it does not describe any participant's approach.</p>
+    <p>I do not claim that every item is a bug in the maintainers' intended design: some may be deliberate trade-offs. Where the effect on task outcomes was not isolated, I say so.</p>
+    <h2 id="summary">7. Summary</h2>
+    <div class="article-table-wrap" role="region" aria-labelledby="summary" tabindex="0"><table aria-labelledby="summary">
+<thead>
+<tr>
+<th scope="col">#</th>
+<th scope="col">Package / file</th>
+<th scope="col">Defect</th>
+<th scope="col">Severity</th>
+<th scope="col">Effect</th>
+<th scope="col">Suggested fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a href="#component-10-1">10.1</a></th>
+<td>adk_eval_core 0.1.0 — <code>adk_eval_core/plugins/retry_plugin.py</code></td>
+<td><a href="#m01">M01</a> — Context-length HTTP 400 from vLLM ends the agent session without recovery</td>
+<td>High</td>
+<td>session stops; empty patch if nothing edited yet</td>
+<td>clamp max_tokens to remaining window or treat context-length 400 as recoverable (compact/retry)</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-2">10.2</a></th>
+<td>vllm 0.19.1 — <code>vllm/tool_parsers/gemma4_tool_parser.py</code></td>
+<td><a href="#m08">M08</a> — Gemma 4 tool-call parser silently fragments arguments into spurious keys</td>
+<td>High</td>
+<td>edit calls lack required args; turn loss in failed edits</td>
+<td>flag invalid keys/unterminated strings as parse failure instead of returning partial dict</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-2">10.2</a></th>
+<td>vllm 0.19.1 — <code>vllm/tool_parsers/gemma4_tool_parser.py</code></td>
+<td><a href="#m09">M09</a> — Array parsing can stall a request</td>
+<td>Medium</td>
+<td>A malformed array can leave the parser unable to advance. The service may spend CPU and memory until the request or session is terminated.</td>
+<td>Use bounded parsing and reject malformed input with an explicit error.</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-2">10.2</a></th>
+<td>vllm 0.19.1 — <code>vllm/tool_parsers/gemma4_tool_parser.py</code></td>
+<td><a href="#m06">M06</a> — Malformed tool-call markup becomes final text and receives a misleading token-limit nudge</td>
+<td>Low</td>
+<td>One turn and one nudge per occurrence; wrong diagnosis</td>
+<td>Use the truncation nudge only when finish_reason indicates length; otherwise a malformed-call nudge echoing the fragment</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-3">10.3</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/harness/container_setup.py</code></td>
+<td><a href="#m26">M26</a> — Base-wheel injection can shadow the editable workspace package</td>
+<td>High</td>
+<td>wrong code tested: correct patch may fail, empty patch may pass</td>
+<td>exclude the workspace project's own wheel and assert import resolves under /workspace</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-3">10.3</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/harness/container_setup.py</code></td>
+<td><a href="#m28">M28</a> — Test-dependency injection picks highest version, skips test plugins, swallows setup …</td>
+<td>High</td>
+<td>tests fail independently of patch; task unresolvable</td>
+<td>constrain versions to snapshot requirements, include test plugins, fail visibly on setup error</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-3">10.3</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/harness/container_setup.py</code></td>
+<td><a href="#m29">M29</a> — Verification overwrites workspace pytest.ini and always passes -p no:anyio</td>
+<td>Medium</td>
+<td>correct patch scored unresolved; agent tests under different config</td>
+<td>drop -p no:anyio or make it conditional; merge rather than overwrite repo pytest config; same config in both phases</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-4">10.4</a></th>
+<td>google_adk 1.36.1 — <code>google/adk/tools/function_tool.py</code></td>
+<td><a href="#m10">M10</a> — Unknown tool arguments dropped silently; generic missing-parameter error</td>
+<td>Medium</td>
+<td>turn loss in repeated identical failed calls; silent defaults for dropped optional args</td>
+<td>echo unexpected_arguments in the error and log dropped keys</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-5">10.5</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/harness/verification.py</code></td>
+<td><a href="#m14">M14</a> — Protected-path filter empties a submitted patch silently</td>
+<td>Medium</td>
+<td>empty patch evaluated; disk fallback disabled</td>
+<td>report stripped files and warn/error when stripped diff is empty</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-5">10.5</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/harness/verification.py</code></td>
+<td><a href="#m30">M30</a> — Verification requires whole test file exit 0; required-node matcher matches skipped …</td>
+<td>Medium</td>
+<td>false negative (correct patch unresolved)</td>
+<td>run explicit F2P+P2P node ids and decide per node; exact node matching for has_non_pass; strict JSON parsing</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-6">10.6</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/context.py</code></td>
+<td><a href="#m15">M15</a> — Turn budget counted per model call but balance invisible to the agent</td>
+<td>Medium</td>
+<td>turn loss; session ends before test/submit</td>
+<td>add turns_used/turns_remaining to get_status and a turn-based warning</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-7">10.7</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/harness/agent_runner.py</code></td>
+<td><a href="#m16">M16</a> — Session-time gate effectively unreachable; hard timeout cuts session without warning</td>
+<td>Medium</td>
+<td>abrupt stop; empty patch if not yet edited</td>
+<td>soft time warning in tool responses before the hard limit; run sync tools in a thread</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-7">10.7</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/harness/agent_runner.py</code></td>
+<td><a href="#m07">M07</a> — Text-only or thought-only turns consume a fixed budget of 3 nudges and end the session …</td>
+<td>Low</td>
+<td>Early termination with remaining budget; fallback diff submitted</td>
+<td>Make max_nudges configurable; do not count turns with detected tool-call markup as tool-less</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-7">10.7</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/harness/agent_runner.py</code></td>
+<td><a href="#m34">M34</a> — Problem statement duplicated via {problem_description}; any {identifier} in instruction …</td>
+<td>Low</td>
+<td>extra context per call; KeyError would abort every task</td>
+<td>document/avoid double placement; validator warns on unknown placeholders</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-8">10.8</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/tools/execution.py</code></td>
+<td><a href="#m18">M18</a> — run_command timeout discards the partial output already captured</td>
+<td>Medium</td>
+<td>Turn and time loss (41-60 s per occurrence) with no diagnostic output</td>
+<td>Return truncated partial stdout/stderr in the TimeoutExceeded response; state that there is no network access</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-8">10.8</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/tools/execution.py</code></td>
+<td><a href="#m19">M19</a> — run_command output is truncated from the head without a marker, and errors duplicate the …</td>
+<td>Medium</td>
+<td>Missed failure summaries; wrong or unverified patches; extra context use</td>
+<td>Keep head and tail with an explicit truncation marker and flag; send output once on error</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-8">10.8</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/tools/execution.py</code></td>
+<td><a href="#m11">M11</a> — After submit_patch, later edits and disk-diff fallback are ignored</td>
+<td>Low</td>
+<td>later edits discarded silently</td>
+<td>re-snapshot or warn when working tree differs from submitted_patch at session end</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-9">10.9</a></th>
+<td>adk_eval_core 0.1.0 — <code>adk_eval_core/editing/edit.py</code></td>
+<td><a href="#m25">M25</a> — Fallback edit tiers silently transform new_string (re-indent, JSON un-escape); not-found …</td>
+<td>Medium</td>
+<td>possible silently wrong patch; extra turns after not-found</td>
+<td>un-escape only old_string; no negative-indent clamp; warn when new_string altered; return nearest lines on failure</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-10">10.10</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/evaluate.py</code></td>
+<td><a href="#m32">M32</a> — Worker/evaluation exceptions discard produced patch and record unresolved</td>
+<td>Medium</td>
+<td>patch/resolved result lost; duplicated agent time on retry branch</td>
+<td>preserve patch and verification result in generic except; isolate dashboard/trace calls; check TypeError origin by signature</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-10">10.10</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/evaluate.py</code></td>
+<td><a href="#m20">M20</a> — The command timeout also caps every container-preparation step</td>
+<td>Low</td>
+<td>Environment failure or tests run without dependencies (install failure only a warning)</td>
+<td>Separate, longer setup timeout for preparation exec calls; treat install timeout as environment error</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-11">10.11</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/__init__.py</code></td>
+<td><a href="#m37">M37</a> — Submission fields accepted then silently ignored; any compilation error fails every task</td>
+<td>Medium</td>
+<td>silent config differences; strict case empty patch for every task</td>
+<td>warn/error on ignored fields and dropped params; compile once before task loop and fail fast; ship a local validator</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-12">10.12</a></th>
+<td>adk_submission 0.2.13 — <code>adk_submission/server.py</code></td>
+<td><a href="#m38">M38</a> — Inference server health-checked only at startup; dead vLLM engine fails every later …</td>
+<td>Medium</td>
+<td>all later tasks empty; time lost in retries</td>
+<td>health-check before each task or on connection/dead errors and restart server</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-12">10.12</a></th>
+<td>adk_submission 0.2.13 — <code>adk_submission/server.py</code></td>
+<td><a href="#m04">M04</a> — --reasoning-config is only defaulted when the reasoning parser is gemma4</td>
+<td>Low</td>
+<td>Thinking budget possibly not enforced; time-limit stops (not shown for scoring config)</td>
+<td>Warn/fail fast when a thinking budget is set without --reasoning-config; derive delimiters from model family</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-13">10.13</a></th>
+<td>google_adk 1.36.1 — <code>google/adk/apps/compaction.py</code></td>
+<td><a href="#m02">M02</a> — Token-threshold compaction uses a stale prompt-token count</td>
+<td>Low</td>
+<td>possible context-length 400 despite compaction; context loss</td>
+<td>add estimate of events after last usage_metadata to the count</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-14">10.14</a></th>
+<td>adk_submission 0.2.13 — <code>adk_submission/resolvers/generation.py</code></td>
+<td><a href="#m03">M03</a> — Previous-turn reasoning is forwarded to the server on every turn by default</td>
+<td>Low</td>
+<td>Possible prompt growth and context/time pressure (depends on chat template, unverified)</td>
+<td>Strip prior-turn reasoning by default for agentic use or document the default</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-15">10.15</a></th>
+<td>vllm 0.19.1 — <code>vllm/entrypoints/openai/chat_completion/serving.py</code></td>
+<td><a href="#m05">M05</a> — A tool call emitted inside the thinking channel is silently dropped</td>
+<td>Low</td>
+<td>One turn and one nudge lost per occurrence; generic nudge</td>
+<td>Scan thought parts for &lt;</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-16">10.16</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/tools/workspace.py</code></td>
+<td><a href="#m22">M22</a> — read_file path handling and silent character truncation produce avoidable tool errors</td>
+<td>Low</td>
+<td>Wasted tool calls; end_line misreported after character cut</td>
+<td>Normalize filepath (strip backticks/whitespace); recompute end_line after char cut and add a truncation marker</td>
+</tr>
+<tr>
+<th scope="row"><a href="#component-10-16">10.16</a></th>
+<td>swegemma 0.2.11 — <code>swegemma/tools/workspace.py</code></td>
+<td><a href="#m23">M23</a> — write_file refuses absolute paths outside /workspace (e.g. /tmp) as "path traversal"</td>
+<td>Low</td>
+<td>tool-error loop, turn/time loss; scratch files may pollute diff</td>
+<td>allow a scratch area or reword error as a scope rule and document it in the tool docstring</td>
+</tr>
+</tbody>
+</table>
+</div>
+    <p>Severity is my proposal: <strong>High</strong> — can silently discard or replace the agent's code change, end the session with no patch, or test code other than the patch; <strong>Medium</strong> — wastes turns or time, or degrades the information the agent receives, with an outcome effect that is plausible but not isolated; <strong>Low</strong> — real code behaviour with a narrow trigger or a small, rarely observed effect. Unverified observations carry no severity and are kept in Appendix A. The file named in each heading is the primary location; some items also involve other files, listed in the item.</p>
+    <h2 id="environment">8. Environment and versions</h2>
+    <p>The code was read from the wheels installed by the official harness, extracted byte-for-byte. Line numbers refer to these files.</p>
+    <div class="article-table-wrap" role="region" aria-labelledby="environment" tabindex="0"><table aria-labelledby="environment">
+<thead>
+<tr>
+<th scope="col">Package</th>
+<th scope="col">Wheel</th>
+<th scope="col">SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">swegemma 0.2.11</th>
+<td><code>swegemma-0.2.11-py3-none-any.whl</code></td>
+<td><code>9ad876581f3acde8ec3c369858f0834e2b9f41a3cffce3ca42f09cb090aea9d3</code></td>
+</tr>
+<tr>
+<th scope="row">adk_submission 0.2.13</th>
+<td><code>adk_submission-0.2.13-py3-none-any.whl</code></td>
+<td><code>f156f0bd84580ccb9334726d114d7a5481f16d3a6e2887cc4d276ced0ef8d99d</code></td>
+</tr>
+<tr>
+<th scope="row">adk_eval_core 0.1.0</th>
+<td><code>adk_eval_core-0.1.0-py3-none-any.whl</code></td>
+<td><code>e614e1b2fe8d886a634871e4c57f9887e1cc66e8c27300f8503a43c6e3ca82f3</code></td>
+</tr>
+<tr>
+<th scope="row">google_adk 1.36.1</th>
+<td><code>google_adk-1.36.1-py3-none-any.whl</code></td>
+<td><code>1a2f6868c509e3151fb0de3575a7d18b45c338be86f420924dad74e7193631a0</code></td>
+</tr>
+<tr>
+<th scope="row">vllm 0.19.1</th>
+<td><code>vllm-0.19.1-cp38-abi3-manylinux_2_31_x86_64.whl</code></td>
+<td><code>73c69bafca24fbdad44690c44d6c6446514351e6f3cc9a6057cba05e66051310</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+    <p>Model served: Gemma 4 through vLLM with the <code>gemma4</code> tool-call parser and reasoning parser, context window 32 768 tokens, as configured by the harness. If the harness has been updated since these versions, some line numbers or behaviours may have changed.</p>
+    <h2 id="method">9. Method and limitations</h2>
+    <ol>
+<li><strong>Static audit.</strong> I inventoried the harness source (147 Python files, 7 286 decision points: branches, exception handlers, limits, filters). Two independent review passes classified each decision point; disagreements were reconciled and the resulting candidate mechanisms (39) went through an adversarial verification pass whose task was to refute each claim against the code and the logs. Outcome: 6 confirmed, 23 plausible, 4 refuted, 6 not verified. Refuted items are not reported. The audit was carried out with AI coding-agent assistance; every fragment quoted below was re-opened in the extracted wheel at the cited lines when this report was drafted.</li>
+<li><strong>Log recount.</strong> Counts come from my own runs of the official harness on Kaggle (agent traces and per-run outcome records of notebook sessions and submissions), deduplicated by SHA-256 of the trace. Denominators differ between items because not every run kept every artifact; each item states its own denominator.</li>
+<li><strong>Local Docker replays.</strong> A few items cite replays of the harness's container setup in local Docker. These are labelled <strong>NON-PARITY</strong>: the local environment is not the Kaggle environment, so they show that the mechanism exists, not its frequency on Kaggle.</li>
+<li><strong>Limitations.</strong> This is a static reading plus observational counts from a small number of runs; most effects on resolution were not isolated by a controlled experiment. I did not have access to the hidden evaluation set or to server-side logs. "Plausible" means the code does what is described and the trigger occurs in my traces, but I could not prove how many task outcomes it changed.</li>
+</ol>
+    <h2 id="findings">10. Findings by source file</h2>
+    <h3 id="component-10-1">10.1 adk_eval_core 0.1.0 — <code>adk_eval_core/plugins/retry_plugin.py</code></h3>
+    <h4 id="m01">M01 — A context-length HTTP 400 from vLLM ends the agent session without recovery</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>adk_eval_core 0.1.0</code> — <code>adk_eval_core/plugins/retry_plugin.py</code> — <code>ModelRetryPlugin.on_model_error_callback</code> — L119–L131; <code>swegemma 0.2.11</code> — <code>swegemma/config.py</code> — generation constraints — L59–L66; <code>swegemma/harness/agent_runner.py</code> — agent loop exception handling — L1026–L1043; <code>adk_submission 0.2.13</code> — <code>adk_submission/server.py</code> — <code>max_model_len</code> — L152</li>
+<li><strong>Verdict of my audit:</strong> CONFIRMED ; <strong>Severity (proposed):</strong> High</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/config.py L59-L66 (swegemma 0.2.11)
+gen_constraints = GenerationConstraints(
+    allowed_fields=None,
+    max_output_tokens=NumericRange(1, 32768),
+    thinking_budget=NumericRange(0, 32768),
+    defaults={
+        'max_output_tokens': 16384,
+        'thinking_config': {'thinking_budget': 4096},
+# adk_submission/server.py L152 (adk_submission 0.2.13)
+    max_model_len: int = 32768
+# adk_eval_core/plugins/retry_plugin.py L127-L131 (adk_eval_core 0.1.0)
+        if not self._is_retryable_error(error):
+            logger.warning(
+                "Non-retryable model error: %s: %s", type(error).__name__, error
+            )
+            return None
+# swegemma/harness/agent_runner.py L1039-L1043 (swegemma 0.2.11)
+        except Exception as e:
+            logger.exception(
+                'Error during sandbox execution for task %s', task.instance_id
+            )
+            agent_error = f'Sandbox execution error: {e}'
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> The default output reservation (16384 tokens) is half of the served context window (32768). Once the prompt exceeds roughly 16384 tokens, vLLM rejects the request with HTTP 400 ("requested 16384 output tokens and your prompt contains at least 16385 input tokens"). The retry plugin classifies this as non-retryable and returns <code>None</code>, so ADK re-raises it and the runner's generic <code>except Exception</code> ends the session. One would expect the harness to shrink <code>max_tokens</code> to the remaining window (or compact the history) and continue.</li>
+<li><strong>Trigger condition:</strong> Long sessions where prompt tokens + configured <code>max_output_tokens</code> exceed <code>max_model_len</code>.</li>
+<li><strong>Effect on task resolution:</strong> The session stops mid-task; only edits already on disk reach the fallback diff, so early stops yield an empty patch.</li>
+<li><strong>Evidence observed:</strong> 5 of 240 run outcomes from my own submissions/notebook runs with the official harness on Kaggle stopped on an HTTP 400 (3 context-length, 2 other 400 rejections), all with an empty patch; 4 of the 5 are on the same task. In 30 runs with <code>max_output_tokens=8192</code>, 0 such stops. Cause of the empty patch: confirmed; cause of non-resolution: not isolated (the task most affected was not resolved under other settings either).</li>
+<li><strong>Suggested fix (minimal):</strong> Before each call, clamp <code>max_tokens = min(configured, max_model_len - prompt_tokens - margin)</code>; or treat the vLLM context-length 400 as recoverable (trigger compaction or retry with a reduced <code>max_tokens</code>) instead of re-raising.</li>
+</ul>
+    <h3 id="component-10-2">10.2 vllm 0.19.1 — <code>vllm/tool_parsers/gemma4_tool_parser.py</code></h3>
+    <h4 id="m08">M08 — The Gemma 4 tool-call parser silently fragments arguments into spurious keys</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>vllm 0.19.1</code> — <code>vllm/tool_parsers/gemma4_tool_parser.py</code> — <code>_parse_gemma4_args</code> — L117–L124, L141–L149, L198–L207; <code>Gemma4ToolParser.__init__</code> / <code>extract_tool_calls</code> — L341–L344, L417–L428</li>
+<li><strong>Verdict of my audit:</strong> CONFIRMED ; <strong>Severity (proposed):</strong> High</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># vllm/tool_parsers/gemma4_tool_parser.py L117-L124, L141-L149, L198-L207 (vllm 0.19.1)
+        # Parse key (unquoted, ends at ':')
+        key_start = i
+        while i &lt; n and args_str[i] != ":":
+            i += 1
+        if i &gt;= n:
+            break
+        key = args_str[key_start:i].strip()
+        i += 1  # skip ':'
+        # ...
+        if args_str[i:].startswith(STRING_DELIM):
+            i += len(STRING_DELIM)
+            val_start = i
+            end_pos = args_str.find(STRING_DELIM, i)
+            if end_pos == -1:
+                # Unterminated string — take rest
+                result[key] = args_str[val_start:]
+                break
+        # ...
+        else:
+            val_start = i
+            while i &lt; n and args_str[i] not in (",", "}", "]"):
+                i += 1
+            # ...
+            result[key] = _parse_gemma4_value(args_str[val_start:i])
+# L341-L344
+        self.tool_call_regex = re.compile(
+            r"&lt;\|tool_call&gt;call:([\w\-\.]+)\{(.*?)\}&lt;tool_call\|&gt;",
+            re.DOTALL,
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> When the model emits a value (typically multi-line source code) that is not fully enclosed in the string delimiter, the bare-value branch stops at the first <code>,</code>, <code>}</code> or <code>]</code>, and the remaining text up to the next <code>:</code> is taken as a new key (e.g. a code fragment ending in <code>:</code> such as an <code>elif ...:</code> line). The call is returned as valid JSON with junk keys and truncated values, with no parse error. One would expect a malformed call to be reported as a parse error (or left as content) so the model can re-emit it.</li>
+<li><strong>Trigger condition:</strong> Tool arguments containing code with commas, brackets and colons where the string delimiter is missing or closed early; additional sub-cases (non-greedy regex merging, value coercion, <code>json.loads</code> without guard) are possible in the code but were not observed.</li>
+<li><strong>Effect on task resolution:</strong> Edit calls reach the tool without <code>old_string</code>/<code>new_string</code>; turns are lost in repeated failed edits (see M10).</li>
+<li><strong>Evidence observed:</strong> 111 of 314 <code>edit_file</code> calls were malformed (missing required arguments or carrying keys outside the signature) in 15 of 75 unique agent traces from my own submissions/notebook runs with the official harness on Kaggle; all 6 traces with 7 or more malformed calls were unresolved (base: 54 unresolved of 75). Association only; causal effect on resolution not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> In <code>_parse_gemma4_args</code>, when a key contains whitespace/newlines or is not a valid identifier, or a string is unterminated in non-streaming mode, raise/flag a parse failure and return the raw text as content (or an explicit tool-call error) instead of a partial dict.</li>
+</ul>
+    <h4 id="m09">M09 — Array parsing can stall a request</h4>
+    <ul>
+<li><strong>Component:</strong> vLLM 0.19.1 · Gemma 4 tool-call parser.</li>
+<li><strong>Verdict:</strong> Plausible. <strong>Severity:</strong> Medium.</li>
+<li><strong>Effect:</strong> A malformed array can leave the parser unable to advance. The service may spend CPU and memory until the request or session is terminated.</li>
+<li><strong>Evidence:</strong> The audit identified a parser branch that can repeat without making progress. The original report classifies the finding as plausible. It does not establish the frequency in the competition environment.</li>
+<li><strong>Suggested fix:</strong> Use bounded parsing and reject malformed input with an explicit error.</li>
+</ul>
+    <h4 id="m06">M06 — Malformed tool-call markup becomes final text and receives a misleading "token limit" nudge</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>vllm 0.19.1</code> — <code>vllm/tool_parsers/gemma4_tool_parser.py</code> — <code>extract_tool_calls</code> — L413–L423; <code>swegemma 0.2.11</code> — <code>swegemma/harness/agent_runner.py</code> — agent loop — L974–L988</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># vllm/tool_parsers/gemma4_tool_parser.py L413-L423 (vllm 0.19.1)
+        if self.tool_call_start_token not in model_output:
+            return ExtractedToolCallInformation(
+                tools_called=False, tool_calls=[], content=model_output
+            )
+        try:
+            matches = self.tool_call_regex.findall(model_output)
+            if not matches:
+                return ExtractedToolCallInformation(
+                    tools_called=False, tool_calls=[], content=model_output
+                )
+# swegemma/harness/agent_runner.py L974-L988 (swegemma 0.2.11)
+                        is_length_truncation = False
+                        if last_event_finish_reason is not None:
+                            fr_str = str(last_event_finish_reason).upper()
+                            if 'MAX_TOKENS' in fr_str or 'LENGTH' in fr_str:
+                                is_length_truncation = True
+                        has_truncated_tool_call = '&lt;|tool_call&gt;' in last_assistant_text
+                        if has_truncated_tool_call:
+                            nudge_prompt = (
+                                'Your previous response reached the token limit before the tool call finished closing '
+                                # ...
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> If the tool-call markup is present but does not match the parser regex (e.g., a malformed header), the raw text is returned as content with no tool call. The harness then checks only for the substring <code>&lt;|tool_call&gt;</code> and, giving it priority over the actual <code>finish_reason</code>, tells the model that its response hit the token limit and to split edits. In at least one trace the response had only 26 output tokens, so the diagnosis was wrong; the model is steered toward a non-existent problem instead of fixing the call syntax.</li>
+<li><strong>Trigger condition:</strong> A turn whose text contains <code>&lt;|tool_call&gt;</code> but fails the parser regex, without a length finish reason.</li>
+<li><strong>Effect on task resolution:</strong> One turn and one nudge per occurrence (overlaps with M07, since such a turn counts as a tool-less final turn).</li>
+<li><strong>Evidence observed:</strong> Tool call left as text in 7 of 75 unique agent traces (10 messages) from my own submissions/notebook runs with the official harness on Kaggle; 3 resolved, 4 not; within-task contrasts show no outcome difference with vs. without the event. Not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Use the truncation nudge only when <code>is_length_truncation</code> is true; otherwise send a "malformed tool call, expected format …" nudge that echoes the offending fragment.</li>
+</ul>
+    <h3 id="component-10-3">10.3 swegemma 0.2.11 — <code>swegemma/harness/container_setup.py</code></h3>
+    <h4 id="m26">M26 — Base-wheel injection can shadow the editable workspace package, so tests import the wrong code</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/harness/container_setup.py</code> — <code>install_editable_package</code> L506–L517, <code>install_test_dependencies</code> L520–L531, <code>_ensure_container_site_packages</code> L318–L343; <code>swegemma/harness/agent_runner.py</code> L572–L576; <code>swegemma/harness/verification.py</code> L405–L415</li>
+<li><strong>Verdict of my audit:</strong> CONFIRMED ; <strong>Severity (proposed):</strong> High</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/harness/agent_runner.py L572-L576 (swegemma 0.2.11)
+        await asyncio.to_thread(install_editable_package, docker, sandbox_id)
+        # Install test dependencies
+        await asyncio.to_thread(
+            install_test_dependencies, docker, sandbox_id, task.repo, config=config
+        )
+# swegemma/harness/container_setup.py L514-L517
+    docker.exec(
+        container_id,
+        'pip install --no-index --find-links=/wheels --no-build-isolation --no-deps -e /workspace 2&gt;/dev/null || true',
+    )
+# swegemma/harness/container_setup.py L335-L343
+    sp_dir = '/usr/local/lib/python3.13/site-packages'
+    # 1. Inject base wheels (&lt;16MB) once per container
+    base_marker = f'{sp_dir}/.swegemma_base_injected'
+    if docker.exec(container_id, f'test -f {base_marker}').exit_code != 0:
+        base_tar = _build_unpacked_wheels_tar(
+            base_wheels, 'sp_base', '.swegemma_base_injected'
+        )
+        _extract_tar_into_site_packages(docker, container_id, base_tar)
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> The workspace is installed in editable mode first (errors discarded), then all base wheels are unpacked directly into <code>site-packages</code> without excluding the distribution of the repository under test. If a wheel of that same project exists, its package directory in <code>site-packages</code> can take precedence over the editable path (notably for <code>src/</code> layouts), so tests run against the wheel rather than the agent's edited sources. One would expect the repository's own distribution to be skipped during injection (or the editable install to be done last and verified).</li>
+<li><strong>Trigger condition:</strong> Tasks whose repository's own package is also present among the cached base wheels, especially with a <code>src/</code> layout.</li>
+<li><strong>Effect on task resolution:</strong> Wrong code tested: a correct patch can fail; an empty patch can pass if the wheel version already contains the fix.</li>
+<li><strong>Evidence observed:</strong> In 13 of 23 test outputs for one repository family the package was imported from <code>site-packages</code> and 0 of 23 from the workspace sources; an empty patch "resolved" 2 of 10 empty-patch controls of that family. All from local Docker replays (NON-PARITY: local Docker, not the Kaggle environment). Mechanism confirmed; net effect on scores is ambiguous and not isolated from M28.</li>
+<li><strong>Suggested fix (minimal):</strong> In <code>_ensure_container_site_packages</code>, exclude wheels whose normalized name matches the workspace project name (from <code>pyproject.toml</code>/<code>setup.cfg</code>), and after setup assert that <code>import &lt;pkg&gt;</code> resolves under <code>/workspace</code>.</li>
+</ul>
+    <h4 id="m28">M28 — Test-dependency injection picks the highest version, skips test plugins and swallows setup failures</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/harness/container_setup.py</code> — <code>_deduplicate_wheels</code> L107–L134, <code>_inspect_wheels_dir</code> L155–L165 and L177–L180, <code>install_editable_package</code> L516, <code>install_test_dependencies</code> L555–L569</li>
+<li><strong>Verdict of my audit:</strong> CONFIRMED ; <strong>Severity (proposed):</strong> High</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/harness/container_setup.py L125-L131, L155-L160, L177-L180 (swegemma 0.2.11)
+        prev = latest.get(pkg_norm)
+        if prev is None:
+            latest[pkg_norm] = (ver, p)
+        else:
+            try:
+                if ver &gt; prev[0]:  # type: ignore[operator]
+                    latest[pkg_norm] = (ver, p)
+# ...
+    skip_base_pkgs = {
+        'pytest',
+        'pytest_timeout',
+        'pytest_asyncio',
+        'pytest_httpbin',
+        'pytest_xdist',
+# ...
+    for w_path in deduped:
+        pkg_norm = re.sub(r'[-_.]+', '_', w_path.name.split('-', 1)[0]).lower()
+        if pkg_norm in skip_base_pkgs:
+            continue
+# L558-L569
+        if res.exit_code != 0:
+            # ...
+            logger.warning(
+                'Failed to install test dependencies for %s (exit code %d):\n%s',
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> For each distribution only the highest available version is injected, regardless of the repository snapshot's age, so an old snapshot can receive an incompatible newer dependency (e.g. a web framework version that removed an API the snapshot's tests use). Test plugins such as <code>pytest_httpbin</code> are excluded from injection, and a failing setup script only produces a log warning. One would expect version selection constrained by the snapshot's declared requirements and a hard failure (or visible environment error) when required test dependencies are missing.</li>
+<li><strong>Trigger condition:</strong> Older repository snapshots whose tests rely on APIs removed in later dependency versions, or on test plugins/fixtures not present in the sandbox image.</li>
+<li><strong>Effect on task resolution:</strong> Tests fail independently of the patch (the reference solution fails too), so the task becomes unresolvable.</li>
+<li><strong>Evidence observed:</strong> 43 of 135 local test runs showed dependency/plugin errors of this kind across 23 distinct tasks; the reference (gold) patch fails for this reason in 18 of 76 tasks — local Docker replays (NON-PARITY: local Docker, not the Kaggle environment; local image not version-pinned). Plus 4 runs on Kaggle (subprocess sandbox) with a newer framework version leaking from the kernel environment. Whether the sandbox image installs the skipped plugins was checked by my verifier in the image definition, not in this source tree.</li>
+<li><strong>Suggested fix (minimal):</strong> Select per-task wheel versions satisfying the snapshot's pinned/declared requirements (or a per-task lock), include required test plugins, and fail the evaluation visibly (environment error, not "unresolved") when setup exits non-zero.</li>
+</ul>
+    <h4 id="m29">M29 — Verification overwrites the workspace <code>pytest.ini</code> and always disables the anyio plugin (<code>-p no:anyio</code>)</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/harness/container_setup.py</code> — <code>setup_workspace_test_config</code> L862–L935 (ini content L890–L899); <code>swegemma/harness/verification.py</code> — <code>verify_task</code> L610–L632; agent-phase call in <code>swegemma/harness/agent_runner.py</code> L580–L582</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated in the Kaggle environment) ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/harness/container_setup.py L890-L893 (swegemma 0.2.11)
+if overwrite or ("# Hermetic test discovery" not in existing_ini and "[pytest]" not in existing_ini):
+    content = """[pytest]
+addopts = -p no:anyio
+norecursedirs = .* build dist venv
+# swegemma/harness/agent_runner.py L580-L582 (agent phase: overwrite defaults to False)
+        await asyncio.to_thread(
+            setup_workspace_test_config, docker, sandbox_id, repo=task.repo
+        )
+# swegemma/harness/verification.py L610-L632 (verification phase)
+        await asyncio.to_thread(
+            setup_workspace_test_config,
+            docker,
+            eval_id,
+            repo=task.repo,
+            overwrite=True,
+        )
+        # ...
+            '-p no:anyio -o timeout=0 '
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> During the agent phase an existing repository <code>pytest.ini</code> that contains <code>[pytest]</code> is preserved; during verification it is unconditionally replaced by the harness <code>pytest.ini</code>, and <code>-p no:anyio</code> is passed again on the command line. Two consequences follow. (a) The configuration the agent tested against can differ from the one used for scoring. (b) Test suites that rely on the anyio pytest plugin to run <code>async def</code> tests (common in anyio/Starlette/FastAPI-based projects) cannot run them at verification time; pytest reports "async def functions are not natively supported" and the tests fail or are skipped, so a correct patch can be scored as unresolved. In addition, per pytest's documented configuration lookup, a <code>pytest.ini</code> in the rootdir takes precedence over <code>[tool.pytest.ini_options]</code> in <code>pyproject.toml</code>, so repository settings defined there (e.g. markers, asyncio mode) are also ignored; I did not test this last point.</li>
+<li><strong>Trigger condition:</strong> Required tests are <code>async def</code> tests that depend on the anyio plugin (or on repository pytest settings that the harness ini displaces).</li>
+<li><strong>Effect on task resolution:</strong> Correct code tested under a different configuration; resolvable tasks may be unresolvable by construction.</li>
+<li><strong>Evidence observed:</strong> In 2 of 2 local Docker replays of the reference (gold) patches for two async-test tasks, verification failed with "async def functions are not natively supported" (3 failed tests each) — NON-PARITY: local Docker, not the Kaggle environment. 0 occurrences of that message in 14 output archives from my own notebook runs with the official harness on Kaggle; one of those two tasks never reached verification on Kaggle. Whether the scoring image has an async plugin installed that would mask this is unknown to me. Not isolated on Kaggle.</li>
+<li><strong>Suggested fix (minimal):</strong> Do not pass <code>-p no:anyio</code> (or only when the repository has no anyio-marked tests), and when a repository <code>pytest.ini</code>/<code>pyproject.toml</code> pytest section exists, merge the harness options into it instead of overwriting; use the same config in both phases.</li>
+</ul>
+    <h3 id="component-10-4">10.4 google_adk 1.36.1 — <code>google/adk/tools/function_tool.py</code></h3>
+    <h4 id="m10">M10 — Unknown tool arguments are dropped silently and the error message is generic</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>google_adk 1.36.1</code> — <code>google/adk/tools/function_tool.py</code> — <code>FunctionTool.run_async</code> — L171–L189</li>
+<li><strong>Verdict of my audit:</strong> CONFIRMED ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># google/adk/tools/function_tool.py L171-L189 (google_adk 1.36.1)
+    # Filter args_to_call to only include valid parameters for the function
+    args_to_call = {k: v for k, v in args_to_call.items() if k in valid_params}
+    # ...
+    mandatory_args = self._get_mandatory_args()
+    missing_mandatory_args = [
+        arg for arg in mandatory_args if arg not in args_to_call
+    ]
 
-  <h2 id="evidence">Observed effects</h2>
-  <h3>Verification and test setup</h3>
-  <p>An installed wheel can cause tests to import a different copy of the package from the one the agent patched. In 13 of 23 inspected test outputs, the import resolved to <code>site-packages</code>. In a separate local replay, reference patches failed on 18 of 76 tasks. Both measurements came from local Docker replays with a different environment from Kaggle's scoring setup. Other findings concern dependency selection, test configuration, and the loss of patches during verification.</p>
-  <h3>Interrupted sessions</h3>
-  <p>Context-length errors ended 5 of 240 observed run outcomes with an empty patch. In a separate trace count, 34 of 193 unique traces exhausted their turn budget without a later submission. Reporting the remaining budget and retaining diagnostics would give agents more opportunity to complete or preserve their work.</p>
-  <h3>Lost tool calls</h3>
-  <p>The report found 111 malformed edit calls out of 314, across 15 of 75 unique traces. All six traces with seven or more malformed calls were unresolved. The observed association does not establish how many outcomes those calls changed. The proposed changes would make parser failures and invalid arguments explicit.</p>
+    if missing_mandatory_args:
+      missing_mandatory_args_str = '\n'.join(missing_mandatory_args)
+      error_str = f"""Invoking `{self.name}()` failed as the following mandatory input parameters are not present:
+{missing_mandatory_args_str}
+You could retry calling this tool, but it is IMPORTANT for you to provide all the mandatory parameters."""
+      return {'error': error_str}
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> Keys outside the function signature are discarded without notice; if a required key is then missing, the model only receives the names of the missing parameters, not the unexpected keys it actually sent. Combined with M08, the model does not learn that its arguments were mis-parsed and tends to repeat the same form. One would expect the error to echo the unexpected keys (and, ideally, a hint about argument formatting). The refusal happens before the participant tool's budget gate, so it consumes a model turn but not a tool-call slot.</li>
+<li><strong>Trigger condition:</strong> Any tool call whose parsed arguments contain unknown keys and lack a required key (downstream of M08); for optional parameters (e.g. a mis-parsed line-range key) the call succeeds silently with defaults.</li>
+<li><strong>Effect on task resolution:</strong> Turn loss in repeated identical failed calls; silent wrong behaviour when an optional argument is dropped.</li>
+<li><strong>Evidence observed:</strong> The missing-parameter error appears in 20 of 98 agent traces (143 occurrences) from my own submissions/notebook runs with the official harness on Kaggle; all 7 traces with 7 or more such errors were unresolved. Association only, and not independent of M08 (same events).</li>
+<li><strong>Suggested fix (minimal):</strong> Include <code>unexpected_arguments: [...]</code> in the error (and log a warning when keys are dropped even if no mandatory argument is missing).</li>
+</ul>
+    <h3 id="component-10-5">10.5 swegemma 0.2.11 — <code>swegemma/harness/verification.py</code></h3>
+    <h4 id="m14">M14 — The protected-path filter empties a submitted patch silently</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/harness/verification.py</code> — <code>_is_protected_test_or_config_path</code> / <code>strip_protected_files_from_patch</code> — L62–L86, L199–L205; <code>swegemma/tools/execution.py</code> — <code>submit_patch</code> — L76–L116; <code>swegemma/harness/agent_runner.py</code> — disk-diff fallback — L1054</li>
+<li><strong>Verdict of my audit:</strong> CONFIRMED ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/harness/verification.py L80-L86, L199-L205 (swegemma 0.2.11)
+    if name.startswith('test_') and name.endswith('.py'):
+        return True
+    if name.endswith('_test.py'):
+        return True
+    parts = {part.lower() for part in p.parts[:-1]}
+    return bool({'tests', 'test', 'testing'} &amp; parts and name.endswith('.py'))
+# ...
+    for sec_lines, sec_paths in sections:
+        if any(_is_protected(p) for p in sec_paths):
+            continue
+        kept_lines.extend(sec_lines)
+    result = ''.join(kept_lines)
+    return result if result.strip() else ''
+# swegemma/tools/execution.py L111-L116
+    ctx.submitted_patch = diff
+    ctx.patch_submitted = True
+    return ok_response(
+        patch_size=len(diff),
+        files_changed=diff.count('diff --git'),
+    )
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> Files named <code>tox.ini</code>, <code>pyproject.toml</code>, <code>setup.cfg</code>, <code>conftest.py</code>, <code>test_*.py</code>, <code>*_test.py</code>, and any <code>.py</code> under a directory named <code>test</code>, <code>tests</code> or <code>testing</code> (including product source packages with such names) are removed from the diff. If everything is removed, <code>submit_patch</code> still returns <code>status: ok</code> with <code>patch_size: 0</code> and sets <code>patch_submitted=True</code>, which also disables the disk-diff fallback. One would expect the response to list the stripped files and warn that the submission is empty.</li>
+<li><strong>Trigger condition:</strong> The agent's only edits are in files matching the protected rules (configuration files, or source code inside a <code>test</code>/<code>testing</code> package).</li>
+<li><strong>Effect on task resolution:</strong> Empty patch evaluated, even if the agent believes it submitted a fix.</li>
+<li><strong>Evidence observed:</strong> 4 of 41 agent traces with a <code>submit_patch</code> call (from my own submissions/notebook runs with the official harness on Kaggle) ended with a final submission of size 0, all on one task, with 6–9 repeated empty submissions after editing <code>tox.ini</code>; 5 of 5 runs of that task produced an empty patch. The strip is confirmed as the cause of the empty patch; whether the stripped edit would have resolved the task is not established (it is likely the wrong file).</li>
+<li><strong>Suggested fix (minimal):</strong> Return <code>stripped_files: [...]</code> in the <code>submit_patch</code> response and a warning (or <code>status: error</code>) when the stripped diff is empty while the raw diff was not; consider narrowing the directory rule to test directories outside the package source tree.</li>
+</ul>
+    <h4 id="m30">M30 — Verification requires the whole test file to exit 0, and the required-node matcher also matches skipped/failed sibling tests by prefix</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/harness/verification.py</code> — <code>verify_task</code> L619–L646, <code>_node_matches_requirement</code> L252–L263, <code>_validate_junit_xml</code> L266–L342; <code>swegemma/models/task.py</code> — <code>_normalize_test_nodes</code> L35–L53</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/harness/verification.py L619-L623, L646 (swegemma 0.2.11)
+        pytest_targets = [
+            p
+            for p in target_test_files
+            if Path(p).name != 'conftest.py' and p.endswith('.py')
+        ] or target_test_files
+        # ...
+        resolved = test_res.exit_code == 0
+# swegemma/harness/verification.py L259-L260
+    if short_node.startswith(f'{req_base}_') or short_node.startswith(f'{req_base}['):
+        return True
+# swegemma/harness/verification.py L335-L339
+            has_non_pass = any(
+                _node_matches_requirement(np, req, req_short, req_base)
+                for np in failed_or_skipped_names
+            )
+            if not has_pass or has_non_pass:
+                return False, f'Required test node did not pass: {req}'
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> The task is scored by running pytest on the entire target test files and requiring exit code 0, so any failing test in those files — including tests not listed in FAIL_TO_PASS/PASS_TO_PASS (pre-existing failures, environment-dependent tests) — makes the task unresolved. After exit 0, the JUnit check marks a required node as failed if any failed <strong>or skipped</strong> testcase matches it by prefix (<code>&lt;name&gt;_...</code> or <code>&lt;name&gt;[...</code>), so a required <code>test_foo</code> is rejected when an unrelated <code>test_foo_bar</code> is skipped. Further edge cases: if no target ends in <code>.py</code>, the fallback runs non-<code>.py</code> targets (or <code>.</code> = the whole repository); the timeout is <code>verification_timeout_seconds</code> or else <code>command_timeout_seconds</code>; and in <code>task.py</code> non-JSON FAIL_TO_PASS strings are split on commas, which would split parametrized ids containing commas.</li>
+<li><strong>Trigger condition:</strong> Target test files containing tests outside the required set that fail or are skipped in the scoring environment, or skipped tests whose names extend a required test name.</li>
+<li><strong>Effect on task resolution:</strong> A correct patch can be scored unresolved (false negative).</li>
+<li><strong>Evidence observed:</strong> 41 of 105 agent runs from my own notebook runs with the official harness on Kaggle were unresolved with exit 1, but exit 1 does not distinguish an unrelated failure from a genuinely unfixed required test, so this is association only. 0 of 29 exit-0 Kaggle runs were rejected by the JUnit check. 1 of 85 local Docker replays with exit 0 (a reference patch) was rejected with "Required test node did not pass" — NON-PARITY: local Docker; I believe it is a skip of the required node itself rather than the prefix rule. 0 verification timeouts in 240 outcomes. Not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Run pytest on the explicit FAIL_TO_PASS + PASS_TO_PASS node ids and decide from the JUnit per-node results instead of the file-level exit code; in <code>_node_matches_requirement</code>, use exact node-id (or parametrization-aware) matching for the <code>has_non_pass</code> check; parse FAIL_TO_PASS strictly as JSON.</li>
+</ul>
+    <h3 id="component-10-6">10.6 swegemma 0.2.11 — <code>swegemma/context.py</code></h3>
+    <h4 id="m15">M15 — Turn budget is counted per model call but its balance is invisible to the agent</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/context.py</code> — <code>record_llm_call</code> L196–L199, <code>check_budget</code> L485–L497; <code>swegemma/tools/execution.py</code> — <code>get_status</code> L119–L145; <code>swegemma/tools/base.py</code> — <code>_attach_low_budget_warning</code> L47–L69; <code>swegemma/harness/agent_runner.py</code> L786–L801, L876–L878</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/context.py L485-L496 (swegemma 0.2.11)
+            if (
+                count_tool_call
+                and self.budget.turns is not None
+                and self.llm_calls_used &gt;= self.budget.turns
+            ):
+                return json.dumps(
+                    {
+                        'status': 'error',
+                        'error_type': 'BudgetExceeded',
+                        'error_message': f'Turn budget exhausted ({self.budget.turns} turns)',
+# swegemma/tools/execution.py L126-L130, L142-L143
+    status_data: dict[str, Any] = {
+        'status': 'ok',
+        'tool_calls_used': ctx.tool_calls_used,
+        'patch_submitted': ctx.submitted_patch is not None,
+        'patch_size': len(ctx.submitted_patch) if ctx.submitted_patch else 0,
+    # ...
+    if ctx.budget.turns is not None:
+        status_data['max_turns'] = ctx.budget.turns
+# swegemma/tools/base.py L49-L57
+    budget = getattr(ctx, 'budget', None)
+    max_calls = getattr(budget, 'tool_calls', None) if budget is not None else None
+    used_calls = getattr(ctx, 'tool_calls_used', None)
+    if max_calls is None or used_calls is None or max_calls &lt; 20:
+        return raw_response
+    remaining = max(0, max_calls - used_calls)
+    if remaining &gt; 10:
+        return raw_response
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> Every model call (including those answering a nudge or a failed tool call) increments <code>llm_calls_used</code>; once it reaches <code>budget.turns</code>, counted tools are refused with "Turn budget exhausted". <code>get_status</code> reports <code>max_turns</code> but not turns used or remaining, and the low-budget warning is driven only by the tool-call counter. The agent therefore cannot plan around the binding limit. One would expect <code>turns_used</code>/<code>turns_remaining</code> in <code>get_status</code> and a turn-based warning analogous to the tool-call one. (Part of my original claim — that the tool-call warning is unreachable — was refuted: it does fire when several tool calls are issued in one response.)</li>
+<li><strong>Trigger condition:</strong> Sessions where the turn limit binds before the tool-call or time limit (e.g. many single-tool responses or repeated errors).</li>
+<li><strong>Effect on task resolution:</strong> Turn loss; the session can end before the agent tests or submits; the on-disk diff is still collected by the fallback unless a submission was made.</li>
+<li><strong>Evidence observed:</strong> "Turn budget exhausted" appears in 34 of 193 unique agent traces from my own submissions/notebook runs with the official harness on Kaggle, with 0 subsequent <code>submit_patch</code> calls; 32 of 240 run outcomes stopped on the turn limit (18 turn_limit, 9 empty patch, 3 resolved, 2 environment failure; 23 of 32 with a non-empty patch). Association only; not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Add <code>turns_used</code> and <code>turns_remaining</code> to <code>get_status</code>, and attach a <code>budget_warning</code> based on remaining turns (e.g. ≤ 5) to tool responses.</li>
+</ul>
+    <h3 id="component-10-7">10.7 swegemma 0.2.11 — <code>swegemma/harness/agent_runner.py</code></h3>
+    <h4 id="m16">M16 — The session-time gate in <code>check_budget</code> is effectively unreachable; the hard timeout cuts the session without warning</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/harness/agent_runner.py</code> L717–L727, L780–L783; <code>swegemma/context.py</code> — <code>check_budget</code> L527–L547; <code>swegemma/tools/execution.py</code> — <code>run_command</code> timeout L31–L45; <code>google_adk 1.36.1</code> — <code>google/adk/tools/function_tool.py</code> L231–L238</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/harness/agent_runner.py L717-L727, L780-L783 (swegemma 0.2.11)
+        timeout_sec = (
+            config.budget.time_minutes * 60
+            if config.budget.time_minutes is not None
+            else None
+        )
+        # ...
+        timeout_context = (
+            asyncio.timeout(timeout_sec)
+        # ...
+                context.start_agent_session()
+                code_executor.start_time = context.agent_start_time
 
-  <h2 id="findings">Summary by defect</h2>
-  <p>The table covers the 28 confirmed and plausible observations. The audit rated severity separately from the strength of the evidence. The six unverified observations are M13, M17, M21, M24, M33, and M36.</p>
-  <div class="article-table-wrap" role="region" aria-labelledby="findings" tabindex="0">
-    <table aria-labelledby="findings">
-      <thead><tr><th scope="col">ID</th><th scope="col">Package</th><th scope="col">Severity</th><th scope="col">Evidence</th><th scope="col">Finding</th><th scope="col">Proposed fix</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">M01</th><td><code>adk_eval_core</code></td><td>High</td><td>Confirmed</td><td>Context-length errors end the session</td><td>Fit completion limits to the context window and allow compaction with a retry.</td></tr>
-        <tr><th scope="row">M08</th><td><code>vLLM</code></td><td>High</td><td>Confirmed</td><td>The tool-call parser can return fragmented arguments</td><td>Reject ambiguous or incomplete argument structures and report the parse failure.</td></tr>
-        <tr><th scope="row">M09</th><td><code>vLLM</code></td><td>Medium</td><td>Plausible</td><td>Array parsing can stall the request</td><td>Ensure the parser advances or exits on invalid input.</td></tr>
-        <tr><th scope="row">M06</th><td><code>vLLM</code></td><td>Low</td><td>Plausible</td><td>Malformed tool calls receive a misleading truncation warning</td><td>Use the finish reason to distinguish truncation from invalid syntax.</td></tr>
-        <tr><th scope="row">M26</th><td><code>swegemma</code></td><td>High</td><td>Confirmed</td><td>An installed wheel can shadow the patched workspace</td><td>Verify that imports resolve to the package under test in the workspace.</td></tr>
-        <tr><th scope="row">M28</th><td><code>swegemma</code></td><td>High</td><td>Confirmed</td><td>Test dependencies and plugins can differ from snapshot requirements</td><td>Pin compatible dependencies, include required plugins, and surface setup failures.</td></tr>
-        <tr><th scope="row">M29</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Verification changes the pytest configuration</td><td>Preserve repository settings and use consistent configuration in both phases.</td></tr>
-        <tr><th scope="row">M10</th><td><code>google_adk</code></td><td>Medium</td><td>Confirmed</td><td>Unknown tool arguments are silently discarded</td><td>Report unexpected arguments and identify required arguments that are missing.</td></tr>
-        <tr><th scope="row">M14</th><td><code>swegemma</code></td><td>Medium</td><td>Confirmed</td><td>Protected-path filtering can empty a submitted patch silently</td><td>Report removed paths and signal when the filtered patch is empty.</td></tr>
-        <tr><th scope="row">M30</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Whole-file status can misclassify required test cases</td><td>Evaluate the exact required test cases and validate structured results.</td></tr>
-        <tr><th scope="row">M15</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>The agent cannot see its remaining turn budget</td><td>Expose the remaining turns and warn when the limit is near.</td></tr>
-        <tr><th scope="row">M16</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>A hard session timeout can end work without warning</td><td>Send a soft warning while the agent still has time to preserve its work.</td></tr>
-        <tr><th scope="row">M07</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>A fixed reminder budget can end sessions early</td><td>Make the budget configurable and count tool-call failures separately.</td></tr>
-        <tr><th scope="row">M34</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>Instruction rendering can duplicate the problem statement</td><td>Validate placeholders and include the problem statement once.</td></tr>
-        <tr><th scope="row">M18</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Command timeouts discard captured output</td><td>Return a bounded portion of captured diagnostic output on timeout.</td></tr>
-        <tr><th scope="row">M19</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Command output can be silently truncated or duplicated</td><td>Mark truncation, keep the beginning and end, and return the output once.</td></tr>
-        <tr><th scope="row">M11</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>Edits after patch submission can be lost</td><td>Refresh the snapshot or warn when the working tree changes after submission.</td></tr>
-        <tr><th scope="row">M25</th><td><code>adk_eval_core</code></td><td>Medium</td><td>Plausible</td><td>Fallback editing can silently transform replacement text</td><td>Preserve the replacement text and give actionable feedback when a match fails.</td></tr>
-        <tr><th scope="row">M32</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Evaluation exceptions can discard a produced patch</td><td>Preserve the patch and any available verification result when reporting an error.</td></tr>
-        <tr><th scope="row">M20</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>The command timeout also limits container setup</td><td>Use a separate setup timeout and classify installation failures as environment errors.</td></tr>
-        <tr><th scope="row">M37</th><td><code>swegemma</code></td><td>Medium</td><td>Plausible</td><td>Some submission settings are silently ignored</td><td>Validate the configuration and fail early on compilation errors.</td></tr>
-        <tr><th scope="row">M38</th><td><code>adk_submission</code></td><td>Medium</td><td>Plausible</td><td>Inference health is checked at startup only</td><td>Recheck server health and recover from service failures between tasks.</td></tr>
-        <tr><th scope="row">M04</th><td><code>adk_submission</code></td><td>Low</td><td>Plausible</td><td>Reasoning-budget enforcement depends on configuration</td><td>Validate that the requested budget and reasoning configuration are compatible.</td></tr>
-        <tr><th scope="row">M02</th><td><code>google_adk</code></td><td>Low</td><td>Plausible</td><td>Compaction can rely on an outdated token count</td><td>Include events that occurred after the last usage measurement.</td></tr>
-        <tr><th scope="row">M03</th><td><code>adk_submission</code></td><td>Low</td><td>Plausible</td><td>Prior reasoning can increase prompt size across turns</td><td>Document the default and review whether agents need the prior reasoning replayed.</td></tr>
-        <tr><th scope="row">M05</th><td><code>vLLM</code></td><td>Low</td><td>Plausible</td><td>Tool calls outside the expected channel can be dropped</td><td>Detect misplaced calls and provide targeted feedback.</td></tr>
-        <tr><th scope="row">M22</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>File-reading diagnostics can misstate the returned line range</td><td>Normalize input paths, recalculate the last line, and mark truncation.</td></tr>
-        <tr><th scope="row">M23</th><td><code>swegemma</code></td><td>Low</td><td>Plausible</td><td>The file-writing scope produces a misleading error message</td><td>Explain the workspace write boundary and document permitted scratch locations.</td></tr>
-      </tbody>
-    </table>
-  </div>
+                async with timeout_context:
+# swegemma/context.py L537-L544
+                if self.agent_start_time is not None:
+                    elapsed_minutes = self.agent_elapsed_seconds / 60.0
+                    if elapsed_minutes &gt; self.budget.time_minutes:
+                        return json.dumps(
+                            {
+                                'status': 'error',
+                                'error_type': 'TimeoutExceeded',
+                                'error_message': f'Session time budget exhausted ({self.budget.time_minutes} minutes)',
+# google/adk/tools/function_tool.py L237-L238 (google_adk 1.36.1)
+    else:
+      return target(**args_to_call)
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> The tool-level time gate and the <code>asyncio.timeout</code> share the same start and the same limit, so the cancellation normally fires before any tool call can observe the gate; the agent receives no "time exhausted" message and no advance warning. Synchronous tools run directly on the event loop, so cancellation is delayed until the running tool returns (bounded by the <code>run_command</code> timeout). One would expect a soft warning before the hard limit (e.g. in tool responses when little time remains) so the agent can submit. <code>get_status</code> does expose <code>time_seconds_remaining</code>, so the information is available on request. My sub-claim about the system instruction ignoring the remaining time was not examined in code.</li>
+<li><strong>Trigger condition:</strong> Sessions reaching the configured <code>time_minutes</code>.</li>
+<li><strong>Effect on task resolution:</strong> Time loss and abrupt stop; the disk-diff fallback still collects unsubmitted edits, but sessions that had not edited yet end with an empty patch.</li>
+<li><strong>Evidence observed:</strong> 0 "Session time budget exhausted" messages in 193 unique agent traces, versus 23 of 240 run outcomes stopped by the session timeout (11 empty patch, 6 time_limit, 5 resolved, 1 environment failure), observed end times 330.7–339.6 s (maximum overrun 9.6 s) — from my own submissions/notebook runs with the official harness on Kaggle. Association only; not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Attach a <code>time_warning</code> to tool responses when <code>remaining_time_seconds</code> falls below a threshold (e.g. 60 s), and/or make the gate fire slightly before the hard timeout; run synchronous tools via <code>asyncio.to_thread</code>.</li>
+</ul>
+    <h4 id="m07">M07 — Text-only or thought-only turns consume a fixed budget of 3 nudges and end the session early</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/harness/agent_runner.py</code> — agent loop — L784, L835–L839, L962–L973</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/harness/agent_runner.py L784, L835-L839, L962-L973 (swegemma 0.2.11)
+                    max_nudges = 3
+# ...
+                            if has_function_call and (
+                                context.budget.tool_calls is None
+                                or context.tool_calls_used &lt; context.budget.tool_calls
+                            ):
+                                turn_has_tool_call = True
+# ...
+                        if turn_has_tool_call:
+                            consecutive_nudges = 0
 
-  <h2 id="environment">Environment and versions</h2>
-  <p>The audit examined the installed wheels listed below. The harness served Gemma 4 through vLLM with a 32,768-token context window.</p>
-  <div class="article-table-wrap" role="region" aria-labelledby="environment" tabindex="0">
-    <table aria-labelledby="environment">
-      <thead><tr><th scope="col">Package</th><th scope="col">Wheel</th><th scope="col">SHA-256</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">swegemma 0.2.11</th><td><code>swegemma-0.2.11-py3-none-any.whl</code></td><td><code>9ad876581f3acde8ec3c369858f0834e2b9f41a3cffce3ca42f09cb090aea9d3</code></td></tr>
-        <tr><th scope="row">adk_submission 0.2.13</th><td><code>adk_submission-0.2.13-py3-none-any.whl</code></td><td><code>f156f0bd84580ccb9334726d114d7a5481f16d3a6e2887cc4d276ced0ef8d99d</code></td></tr>
-        <tr><th scope="row">adk_eval_core 0.1.0</th><td><code>adk_eval_core-0.1.0-py3-none-any.whl</code></td><td><code>e614e1b2fe8d886a634871e4c57f9887e1cc66e8c27300f8503a43c6e3ca82f3</code></td></tr>
-        <tr><th scope="row">google_adk 1.36.1</th><td><code>google_adk-1.36.1-py3-none-any.whl</code></td><td><code>1a2f6868c509e3151fb0de3575a7d18b45c338be86f420924dad74e7193631a0</code></td></tr>
-        <tr><th scope="row">vLLM 0.19.1</th><td><code>vllm-0.19.1-cp38-abi3-manylinux_2_31_x86_64.whl</code></td><td><code>73c69bafca24fbdad44690c44d6c6446514351e6f3cc9a6057cba05e66051310</code></td></tr>
-      </tbody>
-    </table>
-  </div>
+                        if consecutive_nudges &gt;= max_nudges:
+                            logger.warning(
+                                'Task %s: Reached maximum continuation nudges (%d) without patch submission.',
+                                task.instance_id,
+                                max_nudges,
+                            )
+                            break
 
-  <h2 id="method">Method and limitations</h2>
-  <p>The author reviewed the installed Python source, checked findings against traces from his Kaggle runs, and used local Docker replays for selected observations. Trace counts were deduplicated by SHA-256. Denominators vary with the artifacts available for each finding. A plausible finding has supporting code evidence, but its effect on resolution was not isolated in a controlled experiment. The hidden evaluation set and server-side logs were unavailable to the author.</p>
-  <p>The report proposes measuring the pass rate of reference patches in the official scoring environment, rescoring existing submissions after verification fixes, and comparing per-task outcomes with the same agent after session and parsing fixes.</p>
+                        consecutive_nudges += 1
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> The nudge limit is hard-coded to 3 and is not configurable. After three consecutive turns that end without a tool call, the fourth such turn terminates the agent loop even when turn, tool-call and time budget remain. Turns lost to M05/M06 (call dropped or malformed) count as tool-less, so a parser-related issue can end a session that still has budget.</li>
+<li><strong>Trigger condition:</strong> Four consecutive assistant turns without an executed tool call (plain text, thought only, dropped or malformed calls).</li>
+<li><strong>Effect on task resolution:</strong> Early termination with remaining budget; the current working-tree diff is then used as the submission.</li>
+<li><strong>Evidence observed:</strong> Nudges in 11 of 75 unique agent traces (14 nudges; 4 of 11 resolved) from my own submissions/notebook runs with the official harness on Kaggle; the termination message appeared in 1 of 75 traces, and that run was resolved via the fallback diff. No unresolved outcome attributable to the mechanism in my data. Not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Make <code>max_nudges</code> a configuration field, and do not count turns where tool-call markup was detected (M05/M06) as plain tool-less turns.</li>
+</ul>
+    <h4 id="m34">M34 — The problem statement is sent twice when the instruction uses <code>{problem_description}</code>, and any <code>{identifier}</code> in the instruction becomes a required state variable</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/harness/agent_runner.py</code> — <code>build_agent_prompt</code> L378–L380, session state L676–L677; <code>google_adk 1.36.1</code> — <code>google/adk/utils/instructions_utils.py</code> — <code>inject_session_state</code> L107–L122; <code>google/adk/flows/llm_flows/instructions.py</code> L51–L57</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/harness/agent_runner.py L378-L380 (swegemma 0.2.11)
+    prompt_parts = [
+        f'You are evaluating a software engineering task for repository {task.repo}.\n\nProblem Statement:\n{task.problem_statement}\n'
+    ]
+# swegemma/harness/agent_runner.py L676-L677
+        session_state = {
+            'problem_description': task.problem_statement,
+# google/adk/utils/instructions_utils.py L107-L122 (google_adk 1.36.1)
+      if not _is_valid_state_name(var_name):
+        return match.group()
+      if var_name in invocation_context.session.state:
+        # ...
+      else:
+        if optional:
+          # ...
+          return ''
+        else:
+          raise KeyError(f'Context variable not found: `{var_name}`.')
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> The harness both places the problem statement in the first user message and exposes it as session state <code>problem_description</code>. If a submission's instruction contains <code>{problem_description}</code> (a natural thing to do), ADK injects it into the system instruction on every model call, so the statement is carried twice in every request, consuming context. Separately, ADK treats every <code>{valid_identifier}</code> in the instruction as a required state variable; a literal brace expression in the instruction text (e.g. a code example such as <code>{name}</code>) raises <code>KeyError</code> at runtime unless written as <code>{name?}</code>, which is not obvious to submission authors.</li>
+<li><strong>Trigger condition:</strong> Instruction containing <code>{problem_description}</code> (duplication), or containing any <code>{identifier}</code> not present in session state (KeyError).</li>
+<li><strong>Effect on task resolution:</strong> Extra context usage per call (relevant for long problem statements near the context limit); a KeyError would abort the agent run for every task.</li>
+<li><strong>Evidence observed:</strong> 5 of 105 agent runs from my own notebook runs with the official harness on Kaggle hit a context-length (HTTP 400) error, in 2 unique tasks whose problem statements are short (54 and 243 characters), so duplication (a few dozen tokens there) is not a plausible cause; across the 129 tasks the statement length has median 418 and maximum 10,095 characters. The KeyError path was not triggered. Not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Document that <code>problem_description</code> is already in the user message (or stop putting it in both places); in the submission validator, reject or warn on <code>{identifier}</code> placeholders that are not known state keys.</li>
+</ul>
+    <h3 id="component-10-8">10.8 swegemma 0.2.11 — <code>swegemma/tools/execution.py</code></h3>
+    <h4 id="m18">M18 — <code>run_command</code> timeout discards the partial output already captured</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/tools/execution.py</code> — <code>run_command</code> — L31–L52</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/tools/execution.py L31-L52 (swegemma 0.2.11)
+    # Determine effective command timeout
+    cmd_timeout = ctx.harness.command_timeout_seconds
+    if ctx.budget.time_minutes is not None:
+        remaining = ctx.remaining_time_seconds
+        if remaining is not None:
+            # Provide a minimum floor of 5s on remaining time so near-deadline commands don't fail immediately on 1s
+            effective_remaining = max(5, int(remaining))
+            # ...
+    result = ctx.docker.exec(ctx.container_id, command, timeout=effective_timeout)
+    if result.timed_out:
+        return error_response(
+            error_type='TimeoutExceeded',
+            error_message=f'Command timed out after {effective_timeout} seconds',
+        )
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> The sandbox layer (<code>swegemma/sandbox/docker.py</code> <code>exec</code>, L693–L760) runs the command under <code>timeout -k 5s</code> and does return the stdout/stderr produced before the kill. <code>run_command</code> ignores <code>result.stdout</code>/<code>result.stderr</code> on timeout and returns only a fixed message. The agent therefore receives no clue about where the command stalled (for example a package manager waiting on the network, an interactive prompt, or a slow test), and tends to retry the same command or abandon the line of investigation.</li>
+<li><strong>Trigger condition:</strong> Any command that exceeds the effective command timeout (e.g., a <code>pip install</code> in the network-less sandbox, a long test file, or a heredoc that never terminates).</li>
+<li><strong>Effect on task resolution:</strong> Turn and wall-clock loss (each occurrence costs up to the full command timeout, 41–60 s observed) with no diagnostic information; possible repeated timeouts.</li>
+<li><strong>Evidence observed:</strong> 7 timeouts in 6 of 193 unique agent traces from my own submissions/notebook runs with the official harness on Kaggle (5 distinct runs, 4 distinct tasks); none of those 5 runs was resolved. Effect on outcome not isolated: the affected tasks also fail for other reasons.</li>
+<li><strong>Suggested fix (minimal):</strong> On timeout, include the (truncated) partial output in the response, e.g. <code>error_response(error_type='TimeoutExceeded', error_message=..., details={'stdout': result.stdout[-max_chars:], 'stderr': result.stderr[-max_chars:]})</code>; optionally state in the docstring/message that network access is unavailable so package installation will hang or fail.</li>
+</ul>
+    <h4 id="m19">M19 — <code>run_command</code> output is truncated from the head without a marker, and errors duplicate the output</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/tools/execution.py</code> — <code>run_command</code> — L54–L67 (default <code>max_stdout_chars = 5000</code> in <code>swegemma/budget.py</code> L30)</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/tools/execution.py L54-L67 (swegemma 0.2.11)
+    max_chars = ctx.harness.max_stdout_chars
+    stdout_str = result.stdout[:max_chars] if max_chars is not None else result.stdout
+    stderr_str = result.stderr[:max_chars] if max_chars is not None else result.stderr
+
+    if result.exit_code != 0:
+        return error_response(
+            error_type='CommandError',
+            error_message=stderr_str if stderr_str else stdout_str,
+            details={
+                'stdout': stdout_str,
+                'stderr': stderr_str,
+                'exit_code': result.exit_code,
+            },
+        )
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> Output is cut to the first 5,000 characters with no indication that anything was removed. For test runners and tracebacks the most informative part (failure summary, final exception) is usually at the end, so the agent sees a long header and no result, and cannot tell that output was truncated. On non-zero exit the same text is sent twice (in <code>error_message</code> and in <code>details</code>), doubling its context cost.</li>
+<li><strong>Trigger condition:</strong> Any command producing more than 5,000 characters on stdout or stderr (e.g., a full test-suite run, verbose install logs), and any failing command for the duplication.</li>
+<li><strong>Effect on task resolution:</strong> The agent may miss which tests failed or why, leading to wrong or unverified patches; extra context consumption on every failing command.</li>
+<li><strong>Evidence observed:</strong> Truncation: 40 events in 18 of 77 runs with traces (1,195 <code>run_command</code> calls) from my own submissions/notebook runs with the official harness on Kaggle; 0 of those 18 runs resolved, vs. 21 of 77 overall (one-sided Fisher p = 0.0013). This association is confounded by task: the tasks affected are unresolved in all my runs, with or without truncation. Duplication: 96 events in 26 runs (8 resolved). Not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Keep head and tail (e.g., first 1,000 + last 4,000 characters) with an explicit <code>...[N characters truncated]...</code> marker and a <code>truncated: true</code> field; on error, put a short summary in <code>error_message</code> and the output only once.</li>
+</ul>
+    <h4 id="m11">M11 — After <code>submit_patch</code>, later edits and the disk-diff fallback are ignored</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/tools/execution.py</code> — <code>submit_patch</code> L76–L116; <code>swegemma/harness/agent_runner.py</code> — inner/outer loop exits L854–L864, L920–L922; fallback guard L1054</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/harness/agent_runner.py L858-L864, L920-L922, L1054 (swegemma 0.2.11)
+                                    and not has_function_call
+                                    and context.patch_submitted
+                                ):
+                                    logger.debug(
+                                        'Agent submitted patch and returned final completion message; terminating.'
+                                    )
+                                    break
+# ...
+                        if context.patch_submitted:
+                            context.set_activity('Patch submitted')
+                            break
+# ...
+        if not (context is not None and context.patch_submitted):
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> <code>submit_patch</code> freezes the diff at call time; once any submission exists, the session ends at the next text-only response (or at the outer loop check), and the on-disk diff fallback is skipped, so edits made after the last submission are discarded without notice. One would expect either a final automatic re-snapshot of the working tree or a warning when the working tree differs from the last submission. My original sub-claim that an empty submission ends the session was refuted: agents continued calling tools after empty submissions.</li>
+<li><strong>Trigger condition:</strong> The agent edits files after its last <code>submit_patch</code> call.</li>
+<li><strong>Effect on task resolution:</strong> Later edits lost (potentially a better patch).</li>
+<li><strong>Evidence observed:</strong> Of 41 agent traces with a <code>submit_patch</code> call (from my own submissions/notebook runs with the official harness on Kaggle), 3 had edits after the last submission, all in protected files (so 0 of 41 lost product-code edits); 2 of 41 had a final submission smaller than an earlier one (probably legitimate refinement). Observed effect: none.</li>
+<li><strong>Suggested fix (minimal):</strong> At session end, if the working-tree diff differs from <code>submitted_patch</code>, log it and either re-snapshot (applying the same strip) or include a warning in the trace/result.</li>
+</ul>
+    <h3 id="component-10-9">10.9 adk_eval_core 0.1.0 — <code>adk_eval_core/editing/edit.py</code></h3>
+    <h4 id="m25">M25 — Fallback edit tiers silently transform <code>new_string</code> (re-indentation, JSON un-escaping); failure message gives no file context</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>adk_eval_core 0.1.0</code> — <code>adk_eval_core/editing/edit.py</code> — <code>_apply_flexible_match</code> L138–L236 (indent delta L192–L194), <code>_apply_unescaped_match</code> L353–L398, <code>apply_replacement</code> L401–L455; delegated from <code>swegemma 0.2.11</code> <code>swegemma/edit.py</code> <code>apply_replacement</code> L28–L76</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># adk_eval_core/editing/edit.py L192-L194 (adk_eval_core 0.1.0)
+    old_ref_indent = min((len(l) - len(l.lstrip()) for l in old_lines if l.strip()), default=0)
+    new_ref_indent = min((len(l) - len(l.lstrip()) for l in new_lines if l.strip()), default=0)
+    relative_indent_delta = max(0, new_ref_indent - old_ref_indent)
+# adk_eval_core/editing/edit.py L363-L378
+    transforms = (
+        _unescape_unicode_only,
+        _unescape_inline_json_layer,
+        lambda s: _unescape_inline_json_layer(_unescape_inline_json_layer(s)),
+        _unescape_full_json_layer,
+        lambda s: _unescape_full_json_layer(_unescape_full_json_layer(s)),
+    )
+    # ...
+        candidate_old = transform(old_string)
+        # ...
+        candidate_new = transform(new_string)
+# adk_eval_core/editing/edit.py L446-L453
+        error_message=(
+            "Failed to replace: old_string not found. "
+            "Ensure you're not escaping content incorrectly and check whitespace, indentation, and context."
+        ),
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> When an exact match fails, the flexible tier matches on stripped lines and re-indents <code>new_string</code> to the indentation of the matched window; a negative relative indent is clamped to 0 (<code>max(0, ...)</code>), so an intended dedent is lost. The un-escaping tier applies the same JSON un-escape transform to <code>new_string</code> as to <code>old_string</code>; if the source legitimately contains escape sequences (e.g. a Python string literal <code>"\n"</code> or <code>"\\d"</code>), they can be turned into real newlines/characters in the written code. The tool returns <code>strategy</code> in its response, but not a warning that <code>new_string</code> was altered. When no tier matches, the error carries no excerpt of the nearest candidate region, so the model has to re-read the file.</li>
+<li><strong>Trigger condition:</strong> <code>edit_file</code> call whose <code>old_string</code> does not match byte-exactly (whitespace differences, or <code>old_string</code> containing backslashes), so that the flexible or unescaped tier is used.</li>
+<li><strong>Effect on task resolution:</strong> Possible silently wrong patch (mis-indented block or altered string literals); extra read/edit turns after "not found".</li>
+<li><strong>Evidence observed:</strong> "not found" errors: 24 events in 10 of 77 agent traces from my own submissions/notebook runs with the official harness on Kaggle (421 <code>edit_file</code> calls); the unescaped strategy was used 71 times in 26 of 77 traces; flexible 1, regex 0. No association with non-resolution was found (not-found 30% vs. base 27%, Fisher p=0.73), and corruption of <code>new_string</code> was not observed in these traces. Effect not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Apply un-escaping only to <code>old_string</code> for matching and keep <code>new_string</code> verbatim (or only un-escape it when it fails to parse); do not clamp a negative indent delta; include a <code>warning</code> field in the tool response when a non-exact tier rewrote <code>new_string</code>; on failure, return the closest matching lines (e.g. via <code>difflib</code>).</li>
+</ul>
+    <h3 id="component-10-10">10.10 swegemma 0.2.11 — <code>swegemma/evaluate.py</code></h3>
+    <h4 id="m32">M32 — Worker/evaluation exceptions discard an already-produced patch and record the task as unresolved</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/evaluate.py</code> — short-circuit L324–L351, worker loop L483–L543; <code>swegemma/harness/agent_runner.py</code> L1104–L1109; <code>adk_eval_core 0.1.0</code> — <code>adk_eval_core/ui/dashboard.py</code> — <code>task_completed</code> L78–L100</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/evaluate.py L483-L493 (swegemma 0.2.11)
+                try:
+                    res = await self.evaluate_task(task, **eval_kwargs)
+                except TypeError as te:
+                    if (
+                        'context' in eval_kwargs
+                        and 'unexpected keyword argument' in str(te)
+                    ):
+                        eval_kwargs.pop('context', None)
+                        res = await self.evaluate_task(task, **eval_kwargs)
+                    else:
+                        raise
+# swegemma/evaluate.py L495, L531-L537
+            except Exception as e:
+                # ...
+                res = TaskResult(
+                    instance_id=task.instance_id,
+                    repo=task.repo,
+                    resolved=False,
+                    agent_patch='',
+                    test_output='',
+                    test_exit_code=-1,
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> Any exception escaping <code>evaluate_task</code> — whether raised during the agent run, patch capture, verification, or a UI/dashboard callback after verification — yields <code>resolved=False</code> and <code>agent_patch=''</code>, discarding a patch that may already exist and, if raised after a successful verification, converting a resolved result into an unresolved one. The <code>TypeError</code> branch matches the message text, so a <code>TypeError</code> raised deep inside the task (not by the <code>context</code> kwarg itself) re-runs the whole task, consuming time again. One would expect the patch and any verification result already obtained to be preserved and the error recorded separately.</li>
+<li><strong>Trigger condition:</strong> An unexpected exception in the evaluation worker path (sandbox, verification, dashboard/trace bookkeeping), or a <code>TypeError</code> whose message contains "unexpected keyword argument".</li>
+<li><strong>Effect on task resolution:</strong> Empty patch / resolved result lost; duplicated agent time on the retry branch.</li>
+<li><strong>Evidence observed:</strong> 28 of 105 agent runs from my own notebook runs with the official harness on Kaggle ended with an empty patch and exit -1, but in those the agent left no diff (time, turn or context-length limits); the exception branches of the worker were observed in 0 of 10 output archives. This mechanism is therefore code-reading only; not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Keep <code>agent_patch</code> and any verification result on the context object and populate the <code>TaskResult</code> from them in the generic <code>except</code>; wrap dashboard/trace calls in their own <code>try/except</code>; check the <code>TypeError</code> origin by signature (e.g. <code>inspect.signature</code>) before retrying instead of matching message text.</li>
+</ul>
+    <h4 id="m20">M20 — The command timeout also caps every container-preparation step</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/evaluate.py</code> — <code>__init__</code> — L64–L78; <code>swegemma/sandbox/docker.py</code> — <code>exec</code> — L700; <code>swegemma/harness/container_setup.py</code> — test-dependency install and snapshot extraction — L444–L448, L553–L569</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/evaluate.py L64-L74 (swegemma 0.2.11)
+        cmd_timeout = (
+            config.harness.command_timeout_seconds
+            if config.harness.command_timeout_seconds is not None
+            else 300
+        )
+        if config.sandbox == 'docker':
+            container_config = ContainerConfig(
+                image=config.image,
+                timeout_seconds=cmd_timeout,
+            )
+# swegemma/sandbox/docker.py L700
+        timeout = timeout if timeout is not None else self.config.timeout_seconds
+# swegemma/harness/container_setup.py L555-L569
+    try:
+        res = docker.exec(container_id, cmd)
+        # ...
+        if res.exit_code != 0:
+            # ...
+            logger.warning(
+                'Failed to install test dependencies for %s (exit code %d):\n%s',
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> The sandbox's default timeout is set from the agent-facing <code>command_timeout_seconds</code>, and preparation steps (snapshot extraction, test-dependency installation via <code>setup.py</code>, baseline setup) call <code>exec</code> without an explicit timeout, so they inherit the same cap. A value tuned for interactive agent commands (e.g. 60 s) therefore also bounds infrastructure steps that may legitimately take longer. A dependency-install failure is only logged as a warning, so evaluation continues in a possibly incomplete environment. One would expect preparation steps to have their own, longer timeout. How the competition configuration maps its timeout value onto <code>command_timeout_seconds</code> was not verified.</li>
+<li><strong>Trigger condition:</strong> A short <code>command_timeout_seconds</code> combined with a slow preparation step (large snapshot, slow dependency install, loaded host).</li>
+<li><strong>Effect on task resolution:</strong> Possible environment failure or tests run without dependencies, making correct patches fail verification.</li>
+<li><strong>Evidence observed:</strong> 0 occurrences: no "Failed to install test dependencies" message and no exit code 124 in 66 + 69 local Docker replays (NON-PARITY: local Docker, not the Kaggle environment, with a 300 s cap); maximum job duration 67.2 s including preparation and tests. Latent risk only. Not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Pass an explicit preparation timeout (e.g., a separate <code>setup_timeout_seconds</code>, default 300–600 s) to the <code>exec</code> calls in <code>container_setup.py</code>, and treat a dependency-install timeout as an environment error rather than a warning.</li>
+</ul>
+    <h3 id="component-10-11">10.11 swegemma 0.2.11 — <code>swegemma/__init__.py</code></h3>
+    <h4 id="m37">M37 — Some submission fields are accepted and then silently ignored, and any compilation error fails every task</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/__init__.py</code> L83–L88; <code>swegemma/cli.py</code> L57–L76; <code>swegemma/harness/agent_runner.py</code> <code>compile_submission(...)</code> L616–L620 and generic <code>except</code> L1106–L1108; <code>adk_submission 0.2.13</code> — <code>adk_submission/resolvers/callbacks.py</code> L83–L85; <code>adk_submission/schema.py</code> (<code>extra="forbid"</code>) L54, L95, L135; <code>adk_eval_core 0.1.0</code> — <code>adk_eval_core/budget/budget.py</code> <code>record_usage</code> L291–L311</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; latent — no outcome caused in my runs) ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/__init__.py L83-L86 (swegemma 0.2.11)
+try:
+    import litellm
+
+    litellm.drop_params = True
+# adk_submission/resolvers/callbacks.py L83-L85 (adk_submission 0.2.13)
+    kwargs: dict[str, Any] = {}
+    if ctx.callback_registry is None:
+        return kwargs
+# swegemma/cli.py L58-L60 (swegemma 0.2.11)
+    if submission_dir is not None and Path(submission_dir).is_dir():
+        with contextlib.suppress(Exception):
+            for raw_model in discover_declared_models(submission_dir):
+# swegemma/harness/agent_runner.py L1106-L1108
+    except Exception as e:
+        logger.exception('Error during sandbox execution for task %s', task.instance_id)
+        agent_error = f'Sandbox execution error: {e}'
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> Several submission settings pass schema validation but have no effect, without any warning: (a) callback fields (<code>before_model_callbacks</code>, etc.) are resolved only when a <code>callback_registry</code> is supplied, and the harness call to <code>compile_submission</code> does not pass one, so declared callbacks are dropped; (b) <code>litellm.drop_params = True</code> makes LiteLLM silently drop generation parameters the backend does not accept; (c) model discovery exceptions are suppressed, so a mis-declared model surfaces later as a less specific error; (d) budget cost tracking returns 0 with only a log warning when the model has no pricing entry. Conversely, the schemas use <code>extra="forbid"</code>, and <code>compile_submission</code> runs inside each task's generic <code>try</code>, so a single invalid field produces <code>Sandbox execution error</code> and an empty patch for every task — an all-or-nothing outcome that is only visible after a full run.</li>
+<li><strong>Trigger condition:</strong> A submission that declares callbacks or backend-unsupported generation parameters (silent no-op), or that contains any field/value rejected by the strict schemas (all tasks fail).</li>
+<li><strong>Effect on task resolution:</strong> Silent behaviour differences from what the author configured; in the strict case, every task yields an empty patch.</li>
+<li><strong>Evidence observed:</strong> 0 of 2 current submission configurations I checked fail compilation, and 0 "Sandbox execution error" outcomes in 240 outcome rows from my own runs (Kaggle notebook runs plus local replays). The silent-ignore paths (callbacks, dropped params, inert budget) had no measured effect. Latent; not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Emit a validation error or explicit warning when callback fields are set but no registry is available, when LiteLLM drops a parameter, and when model discovery fails; compile the submission once before the task loop and fail fast with a clear message instead of per-task generic errors; provide a local validator command that runs exactly this compilation path.</li>
+</ul>
+    <h3 id="component-10-12">10.12 adk_submission 0.2.13 — <code>adk_submission/server.py</code></h3>
+    <h4 id="m38">M38 — The inference server is health-checked only at startup; a dead vLLM engine fails every later request</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>adk_submission 0.2.13</code> — <code>adk_submission/server.py</code> — <code>is_healthy</code> L260–L271, <code>start</code> L273–L308, <code>_wait_until_ready</code> L310–L333; <code>vllm 0.19.1</code> — <code>vllm/entrypoints/openai/chat_completion/serving.py</code> L196–L200</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; no outcome evidence) ; <strong>Severity (proposed):</strong> Medium</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># adk_submission/server.py L323-L331 (adk_submission 0.2.13)
+        while time.monotonic() - start_time &lt; timeout:
+            if self.process is not None and self.process.poll() is not None:
+                out = self._read_captured_output()
+                raise ServerStartupError(
+                    f"Inference server exited prematurely with code {self.process.returncode}.",
+                    output=out,
+                )
+
+            if self.is_healthy():
+# vllm/entrypoints/openai/chat_completion/serving.py L196-L200 (vllm 0.19.1)
+        # If the engine is dead, raise the engine's DEAD_ERROR.
+        # This is required for the streaming case, where we return a
+        # success status before we actually start generating text :).
+        if self.engine_client.errored:
+            raise self.engine_client.dead_error
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> <code>is_healthy()</code> is called only inside <code>_wait_until_ready()</code> during <code>start()</code>; no other code in <code>swegemma</code>, <code>adk_submission</code> or <code>adk_eval_core</code> checks health or restarts the server. If the vLLM engine dies mid-run (e.g. a CUDA error or out-of-memory), the API process stays up but every subsequent request raises the engine's dead error. Each remaining task then goes through the model-retry backoff and fails, so a single engine fault turns all later tasks into failures. One would expect a watchdog that detects <code>errored</code> (or a failing <code>/health</code>) and restarts the server, or at least aborts the remaining tasks with a clear error.</li>
+<li><strong>Trigger condition:</strong> Any fatal engine error after startup.</li>
+<li><strong>Effect on task resolution:</strong> All tasks after the fault yield empty patches; wall-clock time spent on retries.</li>
+<li><strong>Evidence observed:</strong> 0 of 10 output archives from my own notebook runs with the official harness on Kaggle contain an engine-dead error; the mechanism is based on code reading only.</li>
+<li><strong>Suggested fix (minimal):</strong> Before each task (or on a connection/dead-engine error), call <code>is_healthy()</code> and, if it fails, <code>stop()</code> + <code>start()</code> the server; record the event in the task result.</li>
+</ul>
+    <h4 id="m04">M04 — <code>--reasoning-config</code> is only defaulted when the reasoning parser is <code>gemma4</code></h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>adk_submission 0.2.13</code> — <code>adk_submission/server.py</code> — vLLM command construction — L715–L732</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># adk_submission/server.py L715-L732 (adk_submission 0.2.13)
+        reasoning_parser = getattr(self.config, "reasoning_parser", None)
+        if reasoning_parser:
+            cmd.extend(["--reasoning-parser", str(reasoning_parser)])
+
+        reasoning_cfg = getattr(self.config, "reasoning_config", None)
+        if (
+            reasoning_cfg is None
+            and reasoning_parser == "gemma4"
+            and "--reasoning-config" not in self.config.extra_args
+        ):
+            reasoning_cfg = {
+                "reasoning_start_str": "&lt;|channel&gt;",
+                "reasoning_end_str": "&lt;channel|&gt;",
+            }
+        if reasoning_cfg:
+            # ...
+            cmd.extend(["--reasoning-config", str(reasoning_cfg)])
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> The reasoning delimiters (which the server needs to bound thinking) are injected only when the parser name is exactly <code>gemma4</code>; any other or empty parser value silently starts vLLM without them, so a configured thinking budget may not be enforced. According to the provided harness documentation, the evaluation configuration uses <code>gemma4</code>, so this branch is likely not hit in scoring. The second part of my claim (a truncated thought leaving the message content empty) was not demonstrated from the code read (hence PARTIAL).</li>
+<li><strong>Trigger condition:</strong> A submission configuration with <code>reasoning_parser</code> unset or different from <code>gemma4</code> and no explicit <code>reasoning_config</code>.</li>
+<li><strong>Effect on task resolution:</strong> Possible unbounded thinking and time-limit stops; not demonstrated for the scoring configuration.</li>
+<li><strong>Evidence observed:</strong> 21 of 240 runs from my own submissions/notebook runs with the official harness on Kaggle stopped on the time limit (10 with empty patch, 5 resolved); time-limit stops have several causes and no run isolates this mechanism. Not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Log a warning (or fail fast) when a thinking budget is configured but no <code>--reasoning-config</code> is passed; alternatively derive the default delimiters from the model family rather than the parser string.</li>
+</ul>
+    <h3 id="component-10-13">10.13 google_adk 1.36.1 — <code>google/adk/apps/compaction.py</code></h3>
+    <h4 id="m02">M02 — Token-threshold compaction uses a stale prompt-token count</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>google_adk 1.36.1</code> — <code>google/adk/apps/compaction.py</code> — <code>_latest_prompt_token_count</code> L156–L173; <code>google/adk/flows/llm_flows/compaction.py</code> — request processor <code>run_async</code> L35–L53; <code>swegemma 0.2.11</code> — <code>swegemma/harness/agent_runner.py</code> L694–L695; <code>swegemma/config.py</code> L118</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># google/adk/apps/compaction.py L156-L173 (google_adk 1.36.1)
+def _latest_prompt_token_count(
+    events: list[Event],
+    *,
+    current_branch: str | None = None,
+    agent_name: str = '',
+) -&gt; int | None:
+  """Returns the most recently observed prompt token count, if available."""
+  for event in reversed(events):
+    if (
+        event.usage_metadata
+        and event.usage_metadata.prompt_token_count is not None
+    ):
+      return event.usage_metadata.prompt_token_count
+  return _estimate_prompt_token_count(
+# swegemma/harness/agent_runner.py L694-L695 (swegemma 0.2.11)
+        if config.events_compaction_config is not None:
+            app_kwargs['events_compaction_config'] = config.events_compaction_config
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> The compaction decision before each model call uses the prompt-token count of the last model response, which does not include the tool response(s) appended afterwards. A large tool output can therefore push the next prompt over the window while the stale count is still below the threshold. One would expect the decision to use an estimate of the prompt actually about to be sent (last count + tokens of events added since). Compaction is only active when the caller sets <code>events_compaction_config</code> (default <code>None</code> in <code>swegemma</code>); the traces indicate it is active on Kaggle, but the setting is not exposed in the submission files. Other parts of my original claim (time cost of the summarizer call, abort on summarizer error, compaction of the task statement) were not verified in code.</li>
+<li><strong>Trigger condition:</strong> Sessions near the compaction threshold where a single tool response is large.</li>
+<li><strong>Effect on task resolution:</strong> Possible context-length 400 (see M01) despite compaction being enabled; context loss after compaction.</li>
+<li><strong>Evidence observed:</strong> In 103 agent traces from my own submissions/notebook runs with the official harness on Kaggle, 73 exceed 14336 prompt tokens and 65 show drops consistent with a threshold near that value; on one task, the last counts before an HTTP 400 were 12375 and 13522 (below the apparent threshold). No negative association with resolution was found (19/67 compacted vs. 6/36 non-compacted resolved). Association only; not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> In <code>_latest_prompt_token_count</code>, add an estimate (e.g. chars/4) of the events after the last event carrying <code>usage_metadata</code> to that count.</li>
+</ul>
+    <h3 id="component-10-14">10.14 adk_submission 0.2.13 — <code>adk_submission/resolvers/generation.py</code></h3>
+    <h4 id="m03">M03 — Previous-turn reasoning is forwarded to the server on every turn by default</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>adk_submission 0.2.13</code> — <code>adk_submission/resolvers/generation.py</code> — <code>_enrich_completion_inputs</code> — L270–L278 (and <code>_normalize_reasoning_message</code> L65–L77); <code>vllm 0.19.1</code> — <code>vllm/entrypoints/chat_utils.py</code> — assistant message parsing — L1536–L1541</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># adk_submission/resolvers/generation.py L273-L278 (adk_submission 0.2.13)
+            llm_request = args[0] if args else kwargs.get("llm_request")
+            inc_thoughts = _extract_include_thoughts(llm_request)
+            if inc_thoughts is False:
+                _strip_reasoning_from_messages(res[0])
+            else:
+                _normalize_reasoning_message(res[0])
+# vllm/entrypoints/chat_utils.py L1536-L1541 (vllm 0.19.1)
+            # Include reasoning if present for interleaved thinking.
+            if reasoning is not None:
+                result_msg["reasoning"] = cast(str, reasoning)
+                result_msg["reasoning_content"] = cast(
+                    str, reasoning
+                )  # keep compatibility
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> Unless <code>include_thoughts</code> is explicitly <code>False</code>, every earlier assistant message keeps its <code>reasoning_content</code> (copied into <code>reasoning</code>), and vLLM passes it into the chat-template input. If the Gemma 4 chat template renders prior reasoning, the prompt grows with all previous thinking, consuming context and prefill time on long trajectories. Whether the template actually renders it is outside the inspected sources (it ships with the model checkpoint), so the prompt-growth effect is unconfirmed (hence PARTIAL).</li>
+<li><strong>Trigger condition:</strong> Default configuration (<code>include_thoughts</code> unset or true) with thinking enabled, on multi-turn agent runs.</li>
+<li><strong>Effect on task resolution:</strong> Potential context/time pressure on long runs; not measured.</li>
+<li><strong>Evidence observed:</strong> No run isolating this effect; an earlier estimate of its share of prompt growth was not re-counted and is not relied on here. Not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Document the default explicitly, and consider stripping prior-turn reasoning by default for agentic use (or only retaining the latest turn's reasoning), keeping the current behavior opt-in.</li>
+</ul>
+    <h3 id="component-10-15">10.15 vllm 0.19.1 — <code>vllm/entrypoints/openai/chat_completion/serving.py</code></h3>
+    <h4 id="m05">M05 — A tool call emitted inside the thinking channel is silently dropped</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>vllm 0.19.1</code> — <code>vllm/entrypoints/openai/chat_completion/serving.py</code> — non-streaming chat completion — L1374–L1395; <code>swegemma 0.2.11</code> — <code>swegemma/harness/agent_runner.py</code> — agent loop — L825–L830, L980–L1000</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># vllm/entrypoints/openai/chat_completion/serving.py L1374-L1395 (vllm 0.19.1)
+            if reasoning_parser:
+                # If the reasoning parser is enabled,
+                # tool calls are extracted exclusively from the content.
+                reasoning, content = reasoning_parser.extract_reasoning(
+                    output.text, request=request
+                )
+            # ...
+            tool_calls, content = self._parse_tool_calls_from_content(
+                request=request, tokenizer=tokenizer, content=content,
+                # ...
+# swegemma/harness/agent_runner.py L825-L830 (swegemma 0.2.11)
+                            if event_author not in {'user', 'harness', 'system', 'tool'}:
+                                for p in parts:
+                                    if getattr(p, 'text', None) and not getattr(
+                                        p, 'thought', False
+                                    ):
+                                        last_assistant_text += str(p.text)
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> When the model writes a complete tool-call markup inside its thinking block, vLLM parses tool calls only from <code>content</code>, so the call is not executed. The harness then builds <code>last_assistant_text</code> excluding thought parts, so its check for <code>&lt;|tool_call&gt;</code> (L980) does not see the markup and it sends the generic "Please continue your work…" nudge, which does not tell the model that its call was ignored. The behavior of the base reasoning parser when the end delimiter is missing could not be read in the packaged bytes and is inferred.</li>
+<li><strong>Trigger condition:</strong> Model output in which tool-call markup appears before the end of the reasoning block (or the reasoning block is never closed).</li>
+<li><strong>Effect on task resolution:</strong> One turn and one nudge lost per occurrence; no run lost its patch because of it in my data.</li>
+<li><strong>Evidence observed:</strong> 3 occurrences in 3 of 103 agent traces (2,357 thinking steps) from my own submissions/notebook runs with the official harness on Kaggle; one of the 3 runs was resolved, the others fail for other reasons. Not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> In the harness, also scan thought parts for <code>&lt;|tool_call&gt;</code> and send a specific nudge ("your tool call was inside the thinking block and was not executed; emit it after the thinking block"); optionally have the parser recover a well-formed tool call found at the end of reasoning.</li>
+</ul>
+    <h3 id="component-10-16">10.16 swegemma 0.2.11 — <code>swegemma/tools/workspace.py</code></h3>
+    <h4 id="m22">M22 — <code>read_file</code> path handling and silent character truncation produce avoidable tool errors</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/tools/workspace.py</code> — <code>read_file</code> — L109–L121, L151–L163; <code>swegemma/sandbox/docker.py</code> — <code>_copy_from_container</code> — L553–L563</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/tools/workspace.py L113-L121, L151-L163 (swegemma 0.2.11)
+        dest_path = _resolve_workspace_path(filepath, allow_root=False)
+        filename = dest_path.name
+        with tempfile.TemporaryDirectory() as tmpdir:
+            local_file = Path(tmpdir) / filename
+            ctx.docker.copy_from(ctx.container_id, str(dest_path), local_file)
+            if not local_file.exists():
+                raise FileNotFoundError(f"File '{filepath}' not found in workspace.")
+        # ...
+        max_lines = getattr(ctx.harness, 'max_file_lines', 150)
+        max_chars = getattr(ctx.harness, 'max_file_chars', 10000)
+        is_truncated = False
+        if max_lines is not None and (end - start + 1) &gt; max_lines:
+            end = start + max_lines - 1
+            is_truncated = True
+        selected_lines = lines[start - 1 : end]
+        snippet = '\n'.join(selected_lines)
+        if max_chars is not None and len(snippet) &gt; max_chars:
+            snippet = snippet[:max_chars]
+            is_truncated = True
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> <code>filepath</code> is used literally, so values the model sometimes emits (a path followed by extra arguments, wrapped in backticks, or with trailing spaces) fail with <code>FileReadError</code> rather than being normalized or rejected with a specific hint. When the 10,000-character cap applies, the snippet is cut mid-line but <code>end_line</code> still reports the line-based end, so the response claims lines were returned that were not. Separately, <code>copy_from</code> refuses symlinks resolving outside <code>/workspace</code>, <code>/tmp</code>, <code>/var/tmp</code> (L553–L563), which is a reasonable safety rule but yields a generic read error. The parts of my original claim about <code>write_file</code> and line numbering were not confirmed as harness defects (hence PARTIAL).</li>
+<li><strong>Trigger condition:</strong> <code>read_file</code> called with a decorated/compound <code>filepath</code>, or on a range whose text exceeds 10,000 characters (long lines, minified or generated files).</li>
+<li><strong>Effect on task resolution:</strong> Wasted tool calls and turns; after a character cut the agent may reason about code it believes it has read.</li>
+<li><strong>Evidence observed:</strong> Out of 827 <code>read_file</code> calls in 77 runs with traces from my own submissions/notebook runs with the official harness on Kaggle: 26 error events in 12 runs; decorated <code>filepath</code> 17 events in 5 runs (1 resolved); character cut 8 events in 4 runs (0 resolved); symlink refusal 0 observed. Baseline 21 of 77 runs resolved; association weak (Fisher p = 0.58 and p = 0.27), not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Strip surrounding backticks/whitespace from <code>filepath</code> and, on failure, return a message naming the expected form; after a character cut, recompute <code>end_line</code> to the last complete line returned (or cut at a line boundary) and include an explicit truncation marker.</li>
+</ul>
+    <h4 id="m23">M23 — <code>write_file</code> refuses any absolute path outside <code>/workspace</code> (e.g. <code>/tmp</code>) and reports it as "path traversal"</h4>
+    <ul>
+<li><strong>Component / file / function / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/tools/workspace.py</code> — <code>_resolve_workspace_path</code> (called by <code>write_file</code>, <code>edit_file</code>, <code>read_file</code>) — L22–L55; <code>write_file</code> L181–L213</li>
+<li><strong>Verdict of my audit:</strong> PLAUSIBLE (code confirmed; effect on outcomes not isolated) ; <strong>Severity (proposed):</strong> Low</li>
+<li><strong>Code (verbatim):</strong></li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/tools/workspace.py L22-L44 (swegemma 0.2.11)
+def _resolve_workspace_path(
+    filepath: str,
+    workspace_root: Path = Path('/workspace'),
+    *,
+    allow_root: bool = True,
+) -&gt; Path:
+    """Normalize and resolve relative paths strictly within the workspace directory."""
+    # ...
+    if norm_filepath.startswith('/'):
+        raise ValueError(
+            f"Path traversal detected: '{filepath}' escapes workspace root."
+        )
+# swegemma/tools/workspace.py L181, L189-L190
+def write_file(ctx: Any, filepath: str, content: str) -&gt; str:
+    try:
+        dest_path = _resolve_workspace_path(filepath, allow_root=False)
+</code></pre>
+    <ul>
+<li><strong>What the code does vs. what one would expect:</strong> Every absolute path that is not under <code>/workspace</code> is rejected, including ordinary scratch locations such as <code>/tmp/repro.py</code>. Restricting writes to the workspace is a legitimate design choice, but the error is worded as a security violation ("Path traversal detected ... escapes workspace root") rather than as a scope rule ("only paths under /workspace are writable; use a relative path"). Models that habitually write throw-away reproduction scripts to <code>/tmp</code> receive a <code>FileWriteError</code>, may retry with variations, and spend tool calls and turns without understanding the constraint. If they then fall back to writing the scratch file inside the workspace, that file can end up in the captured diff (see the fallback diff capture in <code>agent_runner.py</code>, which runs <code>git add -N .</code>).</li>
+<li><strong>Trigger condition:</strong> The agent calls <code>write_file</code> (or <code>edit_file</code>/<code>read_file</code>) with an absolute path outside <code>/workspace</code>, typically <code>/tmp/...</code>.</li>
+<li><strong>Effect on task resolution:</strong> Tool-error loop and turn/time loss; indirectly, scratch files written into the workspace may pollute the patch.</li>
+<li><strong>Evidence observed:</strong> 3 refused <code>write_file</code> calls to <code>/tmp</code> in 1 of 77 agent traces from my own submissions/notebook runs with the official harness on Kaggle (62 <code>write_file</code> calls in total); that run was unresolved, but the association rests on n=1 and the effect is not isolated.</li>
+<li><strong>Suggested fix (minimal):</strong> Either allow a dedicated scratch area (e.g. map <code>/tmp/...</code> to a non-diffed directory), or change the message to a scope rule, e.g. <code>"Only paths inside /workspace can be written; use a relative path such as 'repro.py'."</code>, and mention the restriction in the <code>write_file</code> tool docstring.</li>
+</ul>
+    <h2 id="unverified">Appendix A — Unverified observations</h2>
+    <p>These items were raised by the static review but were not reproduced and have no outcome evidence. They are listed only so that maintainers can judge whether they deserve a look.</p>
+    <h4 id="m13">M13 — Fallback diff capture includes every untracked file and hides files matched by the harness exclude list</h4>
+    <ul>
+<li><strong>File / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/harness/agent_runner.py</code> L1054–L1078; exclude list in <code>swegemma/harness/container_setup.py</code> <code>setup_git_exclude</code> L498–L503</li>
+<li>When the agent does not call <code>submit_patch</code>, the harness runs <code>git add -N .</code> and takes <code>git diff --binary</code> against the baseline, so any scratch/reproduction file left in the workspace becomes part of the patch. Conversely, the exclude list appended to <code>.git/info/exclude</code> (<code>build/</code>, <code>dist/</code>, <code>*.egg-info/</code>, ...) matches at any depth, so a legitimately new source file under a directory with one of those names would be silently omitted.</li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/harness/agent_runner.py L1057-L1062 (swegemma 0.2.11)
+                await sandbox_exec(docker, sandbox_id, 'cd /workspace &amp;&amp; git add -N .')
+                diff_res = await sandbox_exec(
+                    docker,
+                    sandbox_id,
+                    'cd /workspace &amp;&amp; (git diff --binary _swegemma_baseline 2&gt;/dev/null || git diff --binary HEAD)',
+                )
+</code></pre>
+    <ul>
+<li><strong>Status:</strong> unverified observation — not reproduced, no outcome evidence.</li>
+</ul>
+    <h4 id="m17">M17 — Model-error retries (sleep with exponential backoff) run inside the error callback, on top of LiteLLM's own retries</h4>
+    <ul>
+<li><strong>File / lines:</strong> <code>adk_eval_core 0.1.0</code> — <code>adk_eval_core/plugins/retry_plugin.py</code> <code>ModelRetryPlugin</code> L33–L52, <code>on_model_error_callback</code> L119–L200; <code>swegemma 0.2.11</code> — <code>swegemma/cli.py</code> L68–L74 (<code>num_retries=5</code>). The cited <code>google/adk/flows/llm_flows/base_llm_flow.py</code> L148–L200 does not contain this logic in <code>google_adk 1.36.1</code>; only the callback dispatch (around L361–L369) is relevant.</li>
+<li>On a retryable model error the plugin sleeps 3, 6, 12, 24, 48 s (±20% jitter, up to 5 attempts) and calls the model directly, while the LiteLLM client is also configured with <code>num_retries=5</code>. This wall-clock time is consumed from the task time budget; whether these direct calls bypass the turn/LLM-call counter was not checked.</li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># adk_eval_core/plugins/retry_plugin.py L148-L163 (adk_eval_core 0.1.0)
+        delay = self.initial_delay
+        for attempt in range(1, self.max_retries + 1):
+            # Jitter: +-20% randomization
+            jittered_delay = delay * (0.8 + 0.4 * random.random())
+            # ...
+            await asyncio.sleep(jittered_delay)
+
+            try:
+                gen_or_coro = model.generate_content_async(llm_request)
+</code></pre>
+    <ul>
+<li><strong>Status:</strong> unverified observation — not reproduced, no outcome evidence.</li>
+</ul>
+    <h4 id="m21">M21 — Docker exec result handling: only exit 124 counts as timeout, <code>None</code> exit becomes 0, chunked base64 copy ignores per-chunk failures</h4>
+    <ul>
+<li><strong>File / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/sandbox/docker.py</code> <code>exec</code> L694–L760 (timeout L715, exit code L741), base64 fallback copy L330–L374</li>
+<li>Commands run under <code>timeout -k 5s</code>; if the command ignores SIGTERM and is killed after the grace period the exit code is 137, which is reported as an ordinary <code>error</code>, not <code>timeout</code>. A missing exit code (<code>None</code>) is mapped to 0 (<code>ok</code>). In the base64 fallback transfer, the result of each chunk <code>exec</code> is not checked, so a failed chunk would leave a partially written file without an error.</li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/sandbox/docker.py L715, L741 (swegemma 0.2.11)
+            timed_out = (res.exit_code == 124) and (duration &gt;= max(0.0, timeout - 1.0))
+            exit_code = int(res.exit_code) if res.exit_code is not None else 0
+</code></pre>
+    <ul>
+<li><strong>Status:</strong> unverified observation — not reproduced, no outcome evidence.</li>
+</ul>
+    <h4 id="m24">M24 — <code>edit_file</code> decodes with <code>errors='replace'</code> and rewrites the whole file; line endings of inserted text are not normalised</h4>
+    <ul>
+<li><strong>File / lines:</strong> <code>swegemma 0.2.11</code> — <code>swegemma/tools/workspace.py</code> <code>edit_file</code> L249–L272; <code>adk_eval_core 0.1.0</code> — <code>adk_eval_core/editing/edit.py</code> <code>_apply_exact_match</code> L109–L135</li>
+<li>A file that is not valid UTF-8 is read with <code>errors='replace'</code>, and after any successful edit the whole file is written back, so invalid bytes anywhere in it become U+FFFD. <code>newline=''</code> preserves existing CRLF, so the claim "CRLF becomes LF" is only partly consistent: on the exact tier, <code>new_string</code> is inserted as given, so LF lines added to a CRLF file produce mixed line endings (the flexible tier does use the file's separator).</li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># swegemma/tools/workspace.py L249-L250, L271-L272 (swegemma 0.2.11)
+            with open(local_file, encoding='utf-8', errors='replace', newline='') as f:
+                content = f.read()
+            # ...
+            with open(local_file, 'w', encoding='utf-8', newline='') as f:
+                f.write(res.new_content)
+</code></pre>
+    <ul>
+<li><strong>Status:</strong> unverified observation — not reproduced, no outcome evidence.</li>
+</ul>
+    <h4 id="m33">M33 — Exceptions in the event display/trace callback are not caught inside the plugin</h4>
+    <ul>
+<li><strong>File / lines:</strong> <code>adk_eval_core 0.1.0</code> — <code>adk_eval_core/plugins/display_plugin.py</code> <code>on_event_callback</code> L84–L137; <code>swegemma 0.2.11</code> — <code>swegemma/harness/agent_runner.py</code> <code>_on_event</code> L661–L665</li>
+<li>The plugin calls the display and the harness trace callback (<code>trace.record_event</code>, file display, <code>context.handle_adk_event</code>) for every ADK event with no <code>try/except</code>, so an exception in UI formatting or trace bookkeeping would propagate into the ADK event loop and could end the agent session for that task. How ADK's plugin manager handles such an exception was not checked.</li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># adk_eval_core/plugins/display_plugin.py L91-L95 (adk_eval_core 0.1.0)
+        if self.display is not None and hasattr(self.display, "on_event"):
+            self.display.on_event(event)
+
+        if self._on_event is not None and self._on_event != getattr(self.display, "on_event", None):
+            self._on_event(event)
+</code></pre>
+    <ul>
+<li><strong>Status:</strong> unverified observation — not reproduced, no outcome evidence.</li>
+</ul>
+    <h4 id="m36">M36 — With <code>include_contents='none'</code>, a harness continuation message resets the context and drops the problem statement</h4>
+    <ul>
+<li><strong>File / lines:</strong> <code>google_adk 1.36.1</code> — <code>google/adk/flows/llm_flows/contents.py</code> <code>_get_current_turn_contents</code> L569–L582; <code>swegemma 0.2.11</code> — <code>swegemma/harness/agent_runner.py</code> continuation prompts L963–L1000</li>
+<li>With <code>include_contents='none'</code>, ADK sends only the events from the latest user-authored event onward. The harness sends a new user message ("Please continue your work ...") when the agent stops without submitting, so after such a continuation the model would no longer see the original problem statement or prior tool history, unless the instruction itself carries it.</li>
+</ul>
+    <pre tabindex="0"><code class="language-python"># google/adk/flows/llm_flows/contents.py L569-L579 (google_adk 1.36.1)
+  for i in range(len(events) - 1, -1, -1):
+    event = events[i]
+    if _should_include_event_in_context(current_branch, event) and (
+        event.author == 'user' or _is_other_agent_reply(agent_name, event)
+    ):
+      return _get_contents(
+          current_branch,
+          events[i:],
+</code></pre>
+    <ul>
+<li><strong>Status:</strong> unverified observation — not reproduced, no outcome evidence.</li>
+</ul>
+    <h2 id="diagnostics">Appendix B — Reproduction aids (optional)</h2>
+    <p>Task identifiers below come from the task list distributed with the competition. They are given only to help reproduce the triggers; the generic trigger conditions in §10 do not depend on them.</p>
+    <ul>
+<li>M01: rich_3942, httpx_3672 — long sessions with default <code>max_output_tokens=16384</code>; watch for vLLM 400 "requested 16384 output tokens" and session end.</li>
+<li>M08: rich_4070, httpx_3672 — inspect <code>edit_file</code> arguments for keys that are code fragments ending at <code>:</code>.</li>
+<li>M14: requests_6757 — agent edits only <code>tox.ini</code>; <code>submit_patch</code> returns <code>patch_size: 0</code> with status ok.</li>
+<li>M10: httpx_3672, rich_4070 — repeated "mandatory input parameters are not present" after malformed edits.</li>
+<li>M26: requests_7309, requests_7427, httpx_3672 — print <code>requests.__file__</code>/<code>httpx.__file__</code> inside the sandbox test run; empty patch passes on the first two.</li>
+<li>M28: fastapi_13713, fastapi_14077 — gold patch fails on removed framework API / missing test plugins (httpbin, inline_snapshot).</li>
+<li>M15: (16 distinct tasks; no single representative) — count model calls vs. <code>max_turns</code> in <code>get_status</code>.</li>
+<li>M02: rich_3942 — prompt-token counts just below the compaction threshold followed by a context-length 400.</li>
+<li>M11: fastapi_14361, requests_7433 — final submission smaller than an earlier one; compare working tree with <code>submitted_patch</code>.</li>
+<li>M16: (7 distinct tasks; no single representative) — run any long task to <code>time_minutes</code>; no <code>TimeoutExceeded</code> tool message appears.</li>
+<li>M18: requests_6757, rich_3052, requests_7433, fastapi_14258 — have the agent run <code>pip install</code> of a missing dependency, a full test file, or an unterminated heredoc; observe the timeout response without partial output.</li>
+<li>M22: (no specific task IDs) — call <code>read_file</code> with a backtick-wrapped path or on a file with lines totalling &gt; 10,000 characters in 150 lines; compare <code>end_line</code> with returned content.</li>
+<li>M03: (no specific task IDs) — compare prompt token counts per turn with <code>include_thoughts</code> unset vs. false on any long run.</li>
+<li>M04: (no specific task IDs) — start the server with <code>reasoning_parser</code> unset and a thinking budget; inspect the vLLM command line for <code>--reasoning-config</code>.</li>
+<li>M05: fastapi_14077, rich_4070, rich_2725 — inspect thinking steps containing <code>&lt;|tool_call&gt;</code> markup followed by the generic continuation nudge.</li>
+<li>M06: fastapi_14361, requests_7315, rich_3067, httpx_3672 — look for tool-call markup left in final text and the "token limit" nudge on short responses.</li>
+<li>M07: httpx_3672, rich_3486 — look for consecutive tool-less final turns and the "Reached maximum continuation nudges" log line.</li>
+<li>M09: Check that malformed arrays are rejected promptly with a visible parser error.</li>
+<li>M19: (no specific task IDs) — run a full test suite producing &gt; 5,000 characters; the failure summary at the end is absent from the response.</li>
+<li>M20: (no specific task IDs) — set <code>command_timeout_seconds</code> low (e.g., 10 s) and evaluate a repository with a slow dependency install; check for the dependency-install warning.</li>
+<li>M23: none — any task; ask the agent to write a scratch script to <code>/tmp/repro.py</code> via <code>write_file</code>.</li>
+<li>M25: none — any task; call <code>edit_file</code> with an <code>old_string</code> that differs from the file only by indentation or contains a backslash escape, and compare the written <code>new_string</code>.</li>
+<li>M29: fastapi_15763, fastapi_15785 — apply the reference patch and run the official verification; observe "async def functions are not natively supported".</li>
+<li>M30: rich_3486 — apply the reference patch and run the official verification; observe "Required test node did not pass" despite exit 0.</li>
+<li>M32: requests_6757 — example of an empty-patch, exit -1 record; to exercise the branch, raise inside a dashboard/verification call after a successful verification.</li>
+<li>M34: rich_3942, httpx_3672 — tasks where context-length errors occurred (not caused by duplication); for the KeyError, add a literal <code>{name}</code> to an instruction.</li>
+<li>M37: none — declare a <code>before_model_callbacks</code> entry, or an unknown field, in a submission YAML and run one task.</li>
+<li>M38: Review whether a recorded inference service failure was detected and subsequent tasks recovered.</li>
+</ul>
+    <h2 id="references">References</h2>
+    <p id="ref-1">[1] Silva, Aridio. Calibration of the controllable parameters of the Gemma 4 agent, §10, <code>CODE_SUBMISSION/2026-11-27-1122-enxame-calibracao-parametros/sintese/2026-11-27-1250-relatorio-calibracao-parametros.md</code>. Accessed 2026-11-28.</p>
+    <p id="ref-2">[2] Public leaderboard spreadsheet, 27/11 tab (not frozen), <code>planilhas/2026-11-27-1024-leaderboard-publico-gemma4.xlsx</code>. Accessed via [1] on 2026-11-28.</p>
+    <p id="ref-3">[3] Silva, Aridio. Source record of forum discussion 760126, "What happened to 0.29 score?", local summary of the Kaggle staff answer, <code>docs/fontes/kaggle/2026-11-19-1030-forum-760126-queda-0-29-metrica-corrigida.md</code>; topic <a href="https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/760126" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/760126</a>, accessed 2026-11-19.</p>
+    <p id="ref-4">[4] Silva, Aridio. Source record of a participant comment in forum discussion 760126, <code>docs/fontes/kaggle/2026-11-27-2315-forum-760126-comentario-cadeia-0-29-0-05.md</code>; second-hand record of a live reading of the topic by another session on 2026-11-27.</p>
+    <p id="ref-5">[5] This report: §7 Summary, §9 Method and limitations, §10 Findings by source file and Appendix A.</p>
+    <p id="ref-6">[6] Silva, Aridio. Harness defect table with verdicts and evidence, <code>CODE_SUBMISSION/2026-11-21-1317-relatorio-defeitos-harness-suporte-kaggle/harness-defects-EN.csv</code>. Accessed 2026-11-28.</p>
+    <p id="ref-7">[7] Summary of forum discussion 762302 (local evaluation kit), <code>CODE_SUBMISSION/2026-11-27-1122-enxame-calibracao-parametros/entradas-congeladas/2026-11-27-forum-762302-resumo-kit-avaliacao-local.md</code>; topic <a href="https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762302" target="_blank" rel="noopener noreferrer">https://www.kaggle.com/competitions/gemma-4-developer-agent/discussion/762302</a>, received 2026-11-27 and not opened directly.</p>
+    <p id="ref-8">[8] Swarm reconciliations (item FC7 D11), <code>CODE_SUBMISSION/2026-11-27-1122-enxame-calibracao-parametros/reconciliacao/</code>, as summarised in [1], §10. Accessed 2026-11-28.</p>
+    <p id="ref-9">[9] Silva, Aridio. Summary of the three swarm studies (22/11), item N5, <code>CODE_SUBMISSION/2026-11-22-2209-relatorio-resumo-estudos-com-enxames-completo.md</code>, as cited in [1], §10. Accessed 2026-11-28.</p>
   </article></section>
 </main>
 <footer class="site-footer footer-style-preview" id="footer">
