@@ -717,7 +717,7 @@
   padding-top:0;
   text-align:center;
 }
-#publications .editorial-year[data-publication-number]::before{
+:is(#publications, #challenges) .editorial-year[data-publication-number]::before{
   content:attr(data-publication-number);
   display:inline-flex;
   width:38px;
@@ -1236,7 +1236,7 @@
         <h2 id="challenges-title">Featured challenge</h2>
         <div class="editorial-list">
           <article class="editorial-row" lang="en">
-            <div class="editorial-year">Kaggle 2026</div>
+            <div class="editorial-year" data-publication-number="01"><time datetime="2026-12-11">2026-12-11</time></div>
             <a class="publication-cover-link" href="/challenges/challenge004/" aria-label="Read about Generalist Gaming Agent">
               <img class="publication-cover" src="/challenges/challenge004/assets/generalist-gaming-agent-competition.png" alt="Pixel-art robot holding a game console against a sunset and a neon grid" width="560" height="280" loading="lazy" decoding="async">
             </a>
