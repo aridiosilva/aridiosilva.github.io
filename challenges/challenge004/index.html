@@ -39,7 +39,7 @@
   <script defer src="/assets/fixed-site-header.js?v=20261016-1"></script>
   <!-- GA4 G-MXMJ7Z3LS7: automatic cookieless audience measurement; analytics and advertising storage remain disabled. -->
   <script defer src="/assets/analytics-consent.js?v=20261011"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Generalist Gaming Agent","alternativeHeadline":"Build an agent that can play unfamiliar games.","description":"Build one offline AI agent to play 32 real-time browser games across 10 genres. Four games are available for practice, and the other 28 are hidden until evaluation.","author":{"@type":"Person","name":"Aridio Silva","identifier":"https://orcid.org/0009-0008-2411-6995"},"copyrightHolder":{"@type":"Person","name":"Aridio Silva"},"copyrightYear":2026,"datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"en","url":"https://aridiosilva.com/challenges/challenge004/","mainEntityOfPage":"https://aridiosilva.com/challenges/challenge004/","image":"https://aridiosilva.com/challenges/challenge004/assets/generalist-gaming-agent-competition.png","about":{"@type":"Event","name":"Generalist Gaming Agent","url":"https://www.kaggle.com/competitions/generalist-gaming-agent","startDate":"2026-11-23","endDate":"2027-03-01T23:59:00Z","organizer":{"@type":"Organization","name":"GARC (Generalist Agent Research Collective)"}},"isPartOf":{"@type":"CollectionPage","name":"Challenges","url":"https://aridiosilva.com/challenges/"},"citation":"https://www.kaggle.com/competitions/generalist-gaming-agent/overview/description"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Generalist Gaming Agent","alternativeHeadline":"Build an agent that can play unfamiliar games.","description":"Build one offline AI agent to play 32 real-time browser games across 10 genres. Four games are available for practice, and the other 28 are hidden until evaluation.","author":{"@type":"Person","name":"Aridio Silva","identifier":"https://orcid.org/0009-0008-2411-6995"},"copyrightHolder":{"@type":"Person","name":"Aridio Silva"},"copyrightYear":2026,"datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"en","url":"https://aridiosilva.com/challenges/challenge004/","mainEntityOfPage":"https://aridiosilva.com/challenges/challenge004/","image":["https://aridiosilva.com/challenges/challenge004/assets/generalist-gaming-agent-competition.png","https://aridiosilva.com/challenges/challenge004/assets/leaderboard-2026-12-11-en.png"],"about":{"@type":"Event","name":"Generalist Gaming Agent","url":"https://www.kaggle.com/competitions/generalist-gaming-agent","startDate":"2026-11-23","endDate":"2027-03-01T23:59:00Z","organizer":{"@type":"Organization","name":"GARC (Generalist Agent Research Collective)"}},"isPartOf":{"@type":"CollectionPage","name":"Challenges","url":"https://aridiosilva.com/challenges/"},"citation":["https://www.kaggle.com/competitions/generalist-gaming-agent/overview/description","https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard"]}</script>
 </head>
 <body class="article-page challenge-page competition-report">
   <a class="skip" href="#main">Skip to main content</a>
@@ -75,27 +75,81 @@
 
       <section aria-labelledby="overview">
         <h2 id="overview">Competition overview</h2>
-        <p>GARC (Generalist Agent Research Collective) challenges participants to build a single offline AI agent for 32 real-time browser games. The games cover 10 genres, including platformers, shooters, puzzles, and racing games.</p>
-        <p>Each game gives the agent a short brief on its goal and controls. The agent sees screen frames and acts through the keyboard and mouse as the game continues to run. Four games are available for practice. The remaining 28 are revealed during evaluation.</p>
-        <p><a href="https://www.kaggle.com/competitions/generalist-gaming-agent/overview/description" target="_blank" rel="noopener noreferrer">Official Kaggle overview</a></p>
+        <p>The Generalist Agent Research Collective (GARC) uses browser games to test whether one AI agent can adapt to unfamiliar environments while they run in real time. In a turn-based benchmark, a model can finish reasoning before the environment advances. Here, a delay can change what the agent sees and which action will help.</p>
+        <p><a href="https://www.kaggle.com/competitions/generalist-gaming-agent/overview/description">Official competition overview on Kaggle</a></p>
+      </section>
+
+      <section aria-labelledby="description">
+        <h2 id="description">Description</h2>
+        <p>Build one offline agent that plays 32 browser games across 10 genres, including platformers, shooters, puzzles, and racing games. At the start of each game, the agent gets a brief description of the goal and controls. It reads screen frames and uses the keyboard and mouse while the game keeps running.</p>
+        <p>Four games are available for practice. The remaining 28 are withheld until evaluation and may have different rules and physics. An agent has to infer what is happening from the screen, decide when to act quickly, and adjust its strategy as it learns how a game works.</p>
       </section>
 
       <section aria-labelledby="evaluation">
         <h2 id="evaluation">Evaluation</h2>
-        <p>Kaggle normalizes progress in each game to a score between 0 and 1. Zero corresponds to doing nothing, and one means reaching the human reference score. The public leaderboard averages 16 games, including the four practice games. The final ranking averages the other 16 games.</p>
+        <p>Each game measures its own kind of progress, such as points earned, money collected, or levels reached. Kaggle normalizes that progress on a scale from 0 to 1. Zero represents the do-nothing baseline. One represents the human reference score and is the maximum score for a game.</p>
+        <p>Every submission plays all 32 games. The public leaderboard averages scores from 16 games, including the four practice games. The private leaderboard averages scores from the other 16 games and determines the final ranking.</p>
       </section>
 
       <section aria-labelledby="starter-notebooks">
-        <h2 id="starter-notebooks">Starter notebooks</h2>
-        <p>Kaggle provides two starter notebooks, one with a decision model and one with a language-model agent.</p>
+        <h2 id="starter-notebooks">Getting started</h2>
+        <p>Start with the <a href="https://www.kaggle.com/competitions/generalist-gaming-agent/data">Data tab</a> for the game runner, observations, available actions, and submission instructions. The <a href="https://www.kaggle.com/competitions/generalist-gaming-agent/code">Code tab</a> has two working notebooks that can serve as a starting point for experiments.</p>
         <ul>
-          <li><a href="https://www.kaggle.com/code/martynaplomecka/gga-starter-drex-max-decision-model" target="_blank" rel="noopener noreferrer">Drex Max Decision Model</a></li>
-          <li><a href="https://www.kaggle.com/code/martynaplomecka/gga-starter-gemma-4-31b-on-transformers" target="_blank" rel="noopener noreferrer">Gemma 4 31B on Transformers</a></li>
+          <li><a href="https://www.kaggle.com/code/martynaplomecka/gga-starter-drex-max-decision-model" target="_blank" rel="noopener noreferrer">Drex Max Decision Model</a> uses a decision model to choose game actions.</li>
+          <li><a href="https://www.kaggle.com/code/martynaplomecka/gga-starter-gemma-4-31b-on-transformers" target="_blank" rel="noopener noreferrer">Gemma 4 31B on Transformers</a> uses a language-model agent.</li>
         </ul>
       </section>
+
+      <section aria-labelledby="timeline">
+        <h2 id="timeline">Timeline</h2>
+        <ul>
+          <li><time datetime="2026-11-23">23 November 2026</time> — Competition opens.</li>
+          <li><time datetime="2027-02-22T23:59:00Z">22 February 2027</time> — Deadline to accept the rules, join a team, or merge teams.</li>
+          <li><time datetime="2027-03-01T23:59:00Z">1 March 2027</time> — Final submission deadline.</li>
+        </ul>
+        <p>Deadlines are at 23:59 UTC unless Kaggle specifies another time. The organizers may revise the dates. <a href="https://www.kaggle.com/competitions/generalist-gaming-agent/overview/timeline">Official timeline</a></p>
+      </section>
+
+      <section aria-labelledby="prizes">
+        <h2 id="prizes">Prizes</h2>
+        <p>The total prize pool is US$50,000.</p>
+        <ol>
+          <li>US$16,000</li>
+          <li>US$12,000</li>
+          <li>US$9,000</li>
+          <li>US$7,000</li>
+          <li>US$6,000</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="code-requirements">
+        <h2 id="code-requirements">Code requirements</h2>
+        <ul>
+          <li>Submit from a Kaggle Notebook. CPU and GPU runs each have a nine-hour limit.</li>
+          <li>Disable internet access for the run that Kaggle scores.</li>
+          <li>Kaggle provides access to an NVIDIA RTX PRO 6000 with 96 GB of memory.</li>
+          <li>External data and pretrained models are permitted when publicly available at no cost.</li>
+        </ul>
+        <p><a href="https://www.kaggle.com/docs/competitions#notebooks-only-FAQ">Notebook competition FAQ</a> · <a href="https://www.kaggle.com/code-competition-debugging">Kaggle notebook debugging guide</a></p>
+      </section>
+
+      <section aria-labelledby="citation">
+        <h2 id="citation">Citation</h2>
+        <p>Benedikt Schink, Matin Urdu, Arian Urdu, Wayne Chi, Stephanie Milani, Chengshuai Shi, Martyna Plomecka, Yao Yan, Fei Fang, Chi Jin, Karthik Narasimhan, Kiran Vodrahalli, Seth Karten, and Ashley Oldacre. (2026). <cite>Generalist Gaming Agent</cite>. Kaggle. <a href="https://www.kaggle.com/competitions/generalist-gaming-agent">Competition record</a></p>
+      </section>
+
       <nav class="challenge-distribution-links" aria-label="Challenges">
         <a class="button" href="/challenges/">All challenges</a>
       </nav>
+
+      <section aria-labelledby="public-leaderboard">
+        <h2 id="public-leaderboard">Aridio Silva’s position on the public leaderboard</h2>
+        <figure>
+          <a href="/challenges/challenge004/assets/leaderboard-2026-12-11-en.png" target="_blank" rel="noopener noreferrer" aria-label="Open the leaderboard chart at full size"><img src="/challenges/challenge004/assets/leaderboard-2026-12-11-en.png" alt="Histogram of public scores in 0.01 bins. A vertical marker identifies Aridio Silva’s team score of 0.383." width="1800" height="1170" loading="lazy" decoding="async"></a>
+          <figcaption>Aridio Silva’s team placed <strong>356th of 2,367 ranked teams</strong> with a public score of <strong>0.383</strong> in the Kaggle CSV dated <time datetime="2026-12-11">11 December 2026</time>. The bars count teams in 0.01-wide score bins. The 0.38–0.39 bin contains 139 teams.<span class="figure-credit">© 2026 Aridio Silva · ORCID 0009-0008-2411-6995</span></figcaption>
+        </figure>
+        <p>The supplied participation snapshot reports 8,499 entrants, 2,524 participants, 2,379 teams, and 20,442 submissions. The histogram counts the 2,367 teams listed in the CSV. <a href="https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard" target="_blank" rel="noopener noreferrer">Kaggle public leaderboard</a></p>
+      </section>
     </article></section>
   </main>
 <footer class="site-footer footer-style-preview" id="footer">
