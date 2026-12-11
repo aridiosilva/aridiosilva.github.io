@@ -17,13 +17,13 @@ The website brings together:
 
 ## Current recorded state
 
-The latest consolidated update is dated **29 November 2026**. The repository records:
+The latest consolidated update is dated **11 December 2026**. The repository records:
 
-- **89 public HTML pages** using the shared navigation and footer system;
+- **91 public HTML pages** using the shared navigation and footer system;
 - SGAEIA Research Series publications through **Article 25**;
 - bilingual infographics through **Info_021**;
 - the bilingual [Gemma 4 harness defect report](https://aridiosilva.com/publications/gemma-4-harness-defect-report/) and its [Portuguese edition](https://aridiosilva.com/publications/gemma-4-harness-defect-report/pt/);
-- the **Challenges** index and three bilingual challenges, through **Name That LLM (Challenge 003)**;
+- the **Challenges** index and four bilingual challenges, through [**Generalist Gaming Agent (Challenge 004)**](https://aridiosilva.com/challenges/challenge004/);
 - English as the default and `x-default` edition for bilingual content;
 - reciprocal `hreflang` navigation between English and Portuguese editions;
 - a shared GA4 loader with privacy-preserving default storage settings;

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://aridiosilva.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://aridiosilva.com/challenges/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image><image:loc>https://aridiosilva.com/challenges/challenge001/assets/image_cover.webp</image:loc><image:title>SlothGuard — a lazy access reviewer</image:title><image:caption>© 2026 Aridio Silva</image:caption></image:image>
@@ -828,5 +828,25 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://aridiosilva.com/publications/gemma-4-harness-defect-report/pt/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aridiosilva.com/publications/gemma-4-harness-defect-report/"/>
     <image:image><image:loc>https://aridiosilva.com/assets/gemma-4-harness-defect-report/competition.png</image:loc><image:title>Relatório de defeitos do harness oficial de submissão de código — Gemma 4</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://aridiosilva.com/challenges/challenge004/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aridiosilva.com/challenges/challenge004/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://aridiosilva.com/challenges/challenge004/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aridiosilva.com/challenges/challenge004/"/>
+    <image:image><image:loc>https://aridiosilva.com/challenges/challenge004/assets/generalist-gaming-agent-competition.png</image:loc><image:title>Generalist Gaming Agent</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://aridiosilva.com/challenges/challenge004/pt/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aridiosilva.com/challenges/challenge004/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://aridiosilva.com/challenges/challenge004/pt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aridiosilva.com/challenges/challenge004/"/>
+    <image:image><image:loc>https://aridiosilva.com/challenges/challenge004/assets/generalist-gaming-agent-competition.png</image:loc><image:title>Generalist Gaming Agent</image:title></image:image>
   </url>
 </urlset>

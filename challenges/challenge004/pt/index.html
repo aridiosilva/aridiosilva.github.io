@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Generalist Gaming Agent — Aridio Silva</title>
+  <meta name="description" content="Competição do Kaggle para criar um único agente de IA capaz de jogar 32 jogos de navegador em tempo real, sem acesso à internet.">
+  <meta name="author" content="Aridio Silva">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://aridiosilva.com/challenges/challenge004/pt/">
+  <link rel="alternate" hreflang="en" href="https://aridiosilva.com/challenges/challenge004/">
+  <link rel="alternate" hreflang="pt-BR" href="https://aridiosilva.com/challenges/challenge004/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://aridiosilva.com/challenges/challenge004/">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="describedby" href="/llms.txt" type="text/markdown">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://www.googletagmanager.com; style-src &#x27;self&#x27; https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src &#x27;self&#x27; data: https://*.google-analytics.com; connect-src https://*.google-analytics.com https://www.googletagmanager.com; media-src &#x27;self&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Generalist Gaming Agent — Aridio Silva">
+  <meta property="og:description" content="Competição do Kaggle para criar um único agente de IA capaz de jogar 32 jogos de navegador em tempo real, sem acesso à internet.">
+  <meta property="og:url" content="https://aridiosilva.com/challenges/challenge004/pt/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://aridiosilva.com/challenges/challenge004/assets/generalist-gaming-agent-competition.png">
+  <meta property="og:image:alt" content="Robô em pixel art com um console de jogos, entre um pôr do sol e uma grade neon">
+  <meta property="og:image:width" content="560">
+  <meta property="og:image:height" content="280">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Source+Serif+4:opsz,wght@8..60,500;6..60,700&amp;display=swap">
+<link rel="stylesheet" href="/assets/publications.css?v=20261012-14">
+<link rel="stylesheet" href="/assets/article-accessibility.css">
+<link rel="stylesheet" href="/assets/fixed-site-header.css?v=20261029-2">
+<link rel="stylesheet" href="/assets/editorial-hero.css?v=20261017-1">
+<link rel="stylesheet" href="/assets/homepage-footer-preview.css?v=20261017-5">
+<link rel="stylesheet" href="/assets/challenges.css?v=20261128-1">
+  <script defer src="/assets/article20-accessibility.js?v=20261014"></script>
+  <script defer src="/assets/fixed-site-header.js?v=20261016-1"></script>
+  <!-- GA4 G-MXMJ7Z3LS7: automatic cookieless audience measurement; analytics and advertising storage remain disabled. -->
+  <script defer src="/assets/analytics-consent.js?v=20261011"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Generalist Gaming Agent","alternativeHeadline":"Crie um agente capaz de jogar jogos desconhecidos.","description":"Competição do Kaggle para criar um único agente de IA capaz de jogar 32 jogos de navegador em tempo real, sem acesso à internet.","author":{"@type":"Person","name":"Aridio Silva","identifier":"https://orcid.org/0009-0008-2411-6995"},"copyrightHolder":{"@type":"Person","name":"Aridio Silva"},"copyrightYear":2026,"datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"pt-BR","url":"https://aridiosilva.com/challenges/challenge004/pt/","mainEntityOfPage":"https://aridiosilva.com/challenges/challenge004/pt/","image":"https://aridiosilva.com/challenges/challenge004/assets/generalist-gaming-agent-competition.png","about":{"@type":"Event","name":"Generalist Gaming Agent","url":"https://www.kaggle.com/competitions/generalist-gaming-agent","startDate":"2026-11-23","endDate":"2027-03-01T23:59:00Z","organizer":{"@type":"Organization","name":"GARC (Generalist Agent Research Collective)"}},"isPartOf":{"@type":"CollectionPage","name":"Challenges","url":"https://aridiosilva.com/challenges/"},"citation":"https://www.kaggle.com/competitions/generalist-gaming-agent/overview/description"}</script>
+</head>
+<body class="article-page challenge-page competition-report">
+  <a class="skip" href="#main">Ir para o conteúdo principal</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="identity" href="/#top" aria-label="Aridio Silva home"><strong>Aridio Silva</strong><span>Independent Researcher · AI Systems Architecture</span></a>
+    <nav aria-label="Navegação principal"><a href="/">Início</a><a href="/sgaeia.html">SGAEIA</a><a href="/publications.html">Publicações</a><a href="/infographics/">Infográficos</a><a href="/challenges/" aria-current="page">Challenges</a></nav>
+    <div class="reading-tools" role="group" aria-label="Controles de leitura"><button type="button" id="articleFontDecrease" aria-label="Diminuir tamanho do texto">A−</button><button type="button" id="articleFontIncrease" aria-label="Aumentar tamanho do texto">A+</button><button type="button" id="articleEasyRead" aria-pressed="false">Leitura fácil</button><button type="button" id="articleListen" aria-pressed="false">Ouvir</button></div>
+  </div></header>
+
+  <main id="main">
+    <section class="hero"><div class="shell article">
+      <p class="eyebrow">Challenge 004 · Kaggle · Competição de pesquisa</p>
+      <h1>Generalist Gaming Agent</h1>
+      <p class="subtitle">Crie um agente capaz de jogar jogos desconhecidos.</p>
+      <nav class="language-nav" aria-label="Idiomas da página"><a href="/challenges/challenge004/" lang="en" hreflang="en">English</a><span aria-hidden="true">·</span><a href="/challenges/challenge004/pt/" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a></nav>
+    </div></section>
+    <section class="content"><article class="shell article article-body">
+      <figure class="challenge-cover">
+        <a href="https://www.kaggle.com/competitions/generalist-gaming-agent" target="_blank" rel="noopener noreferrer"><img src="/challenges/challenge004/assets/generalist-gaming-agent-competition.png" alt="Robô em pixel art com um console de jogos, entre um pôr do sol e uma grade neon" width="560" height="280" loading="eager" decoding="async" fetchpriority="high"></a>
+        <figcaption>Arte oficial da competição via Kaggle</figcaption>
+      </figure>
+      <nav class="challenge-distribution-links competition-resources" aria-label="Recursos da competição no Kaggle">
+        <a class="button" href="https://www.kaggle.com/competitions/generalist-gaming-agent/overview" target="_blank" rel="noopener noreferrer">Visão geral</a>
+        <a class="button" href="https://www.kaggle.com/competitions/generalist-gaming-agent/data" target="_blank" rel="noopener noreferrer">Dados</a>
+        <a class="button" href="https://www.kaggle.com/competitions/generalist-gaming-agent/code" target="_blank" rel="noopener noreferrer">Código / Notebooks</a>
+        <a class="button" href="https://www.kaggle.com/competitions/generalist-gaming-agent/models" target="_blank" rel="noopener noreferrer">Modelos</a>
+        <a class="button" href="https://www.kaggle.com/competitions/generalist-gaming-agent/discussion" target="_blank" rel="noopener noreferrer">Discussão</a>
+        <a class="button" href="https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard" target="_blank" rel="noopener noreferrer">Placar</a>
+        <a class="button" href="https://www.kaggle.com/competitions/generalist-gaming-agent/rules" target="_blank" rel="noopener noreferrer">Regras</a>
+        <a class="button" href="https://www.kaggle.com/competitions/generalist-gaming-agent/team" target="_blank" rel="noopener noreferrer">Equipe</a>
+        <a class="button" href="https://www.kaggle.com/competitions/generalist-gaming-agent/submissions" target="_blank" rel="noopener noreferrer">Submissões</a>
+      </nav>
+
+      <section aria-labelledby="overview">
+        <h2 id="overview">Visão geral da competição</h2>
+        <p>O GARC (Generalist Agent Research Collective) propõe criar um único agente de IA para jogar, sem conexão à internet, 32 jogos de navegador de 10 gêneros, de plataforma e corrida a tiro e quebra-cabeças.</p>
+        <p>Cada jogo traz uma breve explicação do objetivo e dos controles. O agente observa as imagens da tela e age com teclado e mouse, enquanto o jogo continua em tempo real. Quatro jogos estão disponíveis para treino. Os outros 28 só aparecem na avaliação.</p>
+        <p><a href="https://www.kaggle.com/competitions/generalist-gaming-agent/overview/description" target="_blank" rel="noopener noreferrer">Visão geral oficial no Kaggle</a></p>
+      </section>
+
+      <section aria-labelledby="evaluation">
+        <h2 id="evaluation">Avaliação</h2>
+        <p>O Kaggle normaliza o progresso em cada jogo de 0 a 1. O zero corresponde a ficar parado e o um, a atingir a referência humana. O placar público calcula a média de 16 jogos, incluindo os quatro de treino. A classificação final usa a média dos outros 16.</p>
+      </section>
+
+      <section aria-labelledby="starter-notebooks">
+        <h2 id="starter-notebooks">Notebooks de partida</h2>
+        <p>O Kaggle oferece dois notebooks iniciais, um com um modelo de decisão e outro com um agente baseado em um modelo de linguagem.</p>
+        <ul>
+          <li><a href="https://www.kaggle.com/code/martynaplomecka/gga-starter-drex-max-decision-model" target="_blank" rel="noopener noreferrer">Drex Max Decision Model</a></li>
+          <li><a href="https://www.kaggle.com/code/martynaplomecka/gga-starter-gemma-4-31b-on-transformers" target="_blank" rel="noopener noreferrer">Gemma 4 31B on Transformers</a></li>
+        </ul>
+      </section>
+      <nav class="challenge-distribution-links" aria-label="Challenges">
+        <a class="button" href="/challenges/">Todos os desafios</a>
+      </nav>
+    </article></section>
+  </main>
+<footer class="site-footer footer-style-preview" id="footer">
+  <div class="shell">
+    <div class="footer-head">
+      <div class="footer-brand-lockup">
+        <img class="footer-sgaeia-logo" src="/assets/sgaeia-logo-transparent.png" alt="" aria-hidden="true" width="1254" height="1254" loading="lazy" decoding="async">
+        <a class="footer-wordmark footer-project-link" href="/sgaeia.html">SGAEIA</a>
+      </div>
+      <div class="footer-note">SGAEIA · Pesquisa sobre sistemas de IA autônomos e distribuídos governados.</div>
+    </div>
+    <nav class="brand-links footer-name-links" aria-label="Perfis de pesquisa e links do projeto">
+      <a class="footer-profile-link" aria-label="GitHub" title="GitHub" href="https://github.com/aridiosilva" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong></a>
+      <a class="footer-profile-link" aria-label="ORCID" title="ORCID" href="https://orcid.org/0009-0008-2411-6995" target="_blank" rel="me noopener noreferrer"><strong>ORCID</strong></a>
+      <a class="footer-profile-link" aria-label="Google Scholar" title="Google Scholar" href="https://scholar.google.com/citations?user=rPn5O48AAAAJ" target="_blank" rel="noopener noreferrer"><strong>Google Scholar</strong></a>
+      <a class="footer-profile-link" aria-label="Zenodo author records" title="Zenodo" href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Silva%2C%20Aridio%22" target="_blank" rel="noopener noreferrer"><strong>Zenodo</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA Zenodo Community" title="SGAEIA — Zenodo Community" href="https://zenodo.org/communities/sgaeia" target="_blank" rel="noopener noreferrer"><strong>SGAEIA · Zenodo Community</strong></a>
+      <a class="footer-profile-link" aria-label="OpenAIRE" title="OpenAIRE" href="https://explore.openaire.eu/search/find?fv0=Aridio%20Silva&amp;f0=q" target="_blank" rel="noopener noreferrer"><strong>OpenAIRE</strong></a>
+      <a class="footer-profile-link" aria-label="Medium" title="Medium" href="https://medium.com/@aridiosilva" target="_blank" rel="noopener noreferrer"><strong>Medium</strong></a>
+      <a class="footer-profile-link" aria-label="Academia.edu" title="Academia.edu" href="https://independent.academia.edu/AridioSilva" target="_blank" rel="noopener noreferrer"><strong>Academia.edu</strong></a>
+      <a class="footer-profile-link" aria-label="DEV Community profile" title="DEV Community" href="https://dev.to/aridiosilva" target="_blank" rel="me noopener noreferrer"><strong>DEV Community</strong></a>
+      <a class="footer-profile-link" aria-label="LinkedIn" title="LinkedIn" href="https://www.linkedin.com/in/aridio-silva-74997111/" target="_blank" rel="noopener noreferrer"><strong>LinkedIn</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA LinkedIn" title="SGAEIA LinkedIn" href="https://www.linkedin.com/company/sgaeia/" target="_blank" rel="noopener noreferrer"><strong>SGAEIA · LinkedIn</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA GitHub Repository" title="SGAEIA Repository" href="https://github.com/aridiosilva/SGAEIA" target="_blank" rel="noopener noreferrer"><strong>SGAEIA Repository</strong></a>
+      <a class="footer-profile-link" aria-label="SGAEIA research artifact DOI" title="SGAEIA Research Artifact / DOI" href="https://doi.org/10.5281/zenodo.22557796" target="_blank" rel="noopener noreferrer"><strong>SGAEIA DOI</strong></a>
+    </nav>
+    <div class="footer-bottom">
+      <span>© 2026 Aridio Silva</span>
+      <span>Última atualização em 11 de dezembro de 2026</span>
+      <span>Autonomous AI. Governed by Design. Trusted by Evidence.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

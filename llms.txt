@@ -11,6 +11,10 @@ The primary research themes are Agentic AI, multi-agent systems, AI security, Ze
 
 ## Challenge index
 
+- [Generalist Gaming Agent — Challenge 004, English](https://aridiosilva.com/challenges/challenge004/): Competition overview, scoring, and starter notebooks for an offline AI agent that plays 32 browser games.
+- [Generalist Gaming Agent — Desafio 004, Português](https://aridiosilva.com/challenges/challenge004/pt/): Visão geral, avaliação e notebooks iniciais para um agente de IA que joga 32 jogos de navegador.
+- [Generalist Gaming Agent — official Kaggle overview](https://www.kaggle.com/competitions/generalist-gaming-agent/overview/description): Description and competition format.
+
 - [Name That LLM — Challenge 003, English](https://aridiosilva.com/challenges/challenge003/): Kaggle competition overview, 18 valid model labels, notebook submission requirements, public leaderboard chart after five submissions, and V1 UML sequence diagram. The 27 November 2026 snapshot records rank 739 of 7,289 and balanced accuracy 0.724.
 - [Name That LLM — Desafio 003, Português](https://aridiosilva.com/challenges/challenge003/pt/): Visão geral da competição, 18 rótulos válidos, requisitos de submissão, gráfico do placar público após cinco submissões e diagrama UML de sequência da V1.
 - [Name That LLM — official Kaggle overview](https://www.kaggle.com/competitions/name-that-llm/overview/description): Competition description, timeline, scoring, and submission rules.

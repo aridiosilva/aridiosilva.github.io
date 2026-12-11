@@ -17,13 +17,13 @@ O site reúne:
 
 ## Estado atual registrado
 
-A atualização consolidada mais recente é de **29 de novembro de 2026**. O repositório registra:
+A atualização consolidada mais recente é de **11 de dezembro de 2026**. O repositório registra:
 
-- **89 páginas HTML públicas** usando o sistema compartilhado de navegação e rodapé;
+- **91 páginas HTML públicas** usando o sistema compartilhado de navegação e rodapé;
 - publicações da SGAEIA Research Series até o **Artigo 25**;
 - infográficos bilíngues até o **Info_021**;
 - o relatório de defeitos do harness Gemma 4 em [inglês](https://aridiosilva.com/publications/gemma-4-harness-defect-report/) e [português](https://aridiosilva.com/publications/gemma-4-harness-defect-report/pt/);
-- o índice **Challenges** e três desafios bilíngues, até **Name That LLM (Challenge 003)**;
+- o índice **Challenges** e quatro desafios bilíngues, até [**Generalist Gaming Agent (Challenge 004)**](https://aridiosilva.com/challenges/challenge004/pt/);
 - inglês como edição padrão e `x-default` dos conteúdos bilíngues;
 - `hreflang` recíproco entre as edições em inglês e português;
 - carregador GA4 compartilhado, com configurações padrão de armazenamento voltadas à privacidade;
